@@ -85,12 +85,15 @@ fn is_covered(point: (i64, i64), beacons: &[(i64, i64)], sensors: &[(i64, i64)])
 impl Day for D15 {
     fn solve_part1(&self, input: &str) -> Option<String> {
         let (sensors, beacons) = parse(input);
+        let n = sensors.len();
         let y: i64 = 2000000;
 
-        let intervals = beacons
-            .iter()
-            .zip(sensors.iter())
-            .filter_map(|(&beacon, &sensor)| get_beacon_interval(beacon, sensor, y));
+        let mut intervals = Vec::new();
+        for i in 0..n {
+            if let Some(interval) = get_beacon_interval(beacons[i], sensors[i], y) {
+                intervals.push(interval);
+            }
+        }
 
         // slow and disgusting but I'm too lazy
         // NOTE: faithfully replicates Python `set(range(*interval))` which is
@@ -107,10 +110,11 @@ impl Day for D15 {
 
     fn solve_part2(&self, input: &str) -> Option<String> {
         let (sensors, beacons) = parse(input);
+        let n = sensors.len();
         let max_values: i64 = 4000000;
 
-        for (&beacon, &sensor) in beacons.iter().zip(sensors.iter()) {
-            for value in get_bordering_values(beacon, sensor) {
+        for i in 0..n {
+            for value in get_bordering_values(beacons[i], sensors[i]) {
                 if !(0 <= value.0 && value.0 <= max_values && 0 <= value.1 && value.1 <= max_values)
                 {
                     continue;

@@ -56,12 +56,14 @@ fn decimal_to_snafu(mut number: i64) -> String {
 
 impl Day for D25 {
     fn solve_part1(&self, input: &str) -> Option<String> {
-        let total: i64 = input
-            .lines()
-            .map(str::trim)
-            .filter(|line| !line.is_empty())
-            .map(snafu_to_decimal)
-            .sum();
+        let mut total: i64 = 0;
+        for line in input.lines() {
+            let line = line.trim();
+            if line.is_empty() {
+                continue;
+            }
+            total += snafu_to_decimal(line);
+        }
         Some(decimal_to_snafu(total))
     }
 }

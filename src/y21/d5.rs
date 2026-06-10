@@ -25,6 +25,16 @@ fn parse(input: &str) -> Vec<((i64, i64), (i64, i64))> {
         .collect()
 }
 
+fn sign(x: i64) -> i64 {
+    if x < 0 {
+        -1
+    } else if x == 0 {
+        0
+    } else {
+        1
+    }
+}
+
 /// Part 1 logic: only horizontal/vertical lines.
 fn get_pipe_points_straight(x1: i64, y1: i64, x2: i64, y2: i64) -> Vec<(i64, i64)> {
     let (x1, x2) = (x1.min(x2), x1.max(x2));
@@ -67,8 +77,8 @@ fn get_pipe_points(x1: i64, y1: i64, x2: i64, y2: i64) -> Vec<(i64, i64)> {
             points.push((i, sy1));
         }
     } else {
-        let dx = (sx2 - sx1).signum();
-        let dy = (sy2 - sy1).signum();
+        let dx = sign(sx2 - sx1);
+        let dy = sign(sy2 - sy1);
 
         let mut x = sx1;
         let mut i = 0;

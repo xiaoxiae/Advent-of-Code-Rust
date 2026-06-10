@@ -30,7 +30,7 @@ fn parse(input: &str) -> Vec<Vec<i32>> {
         .collect()
 }
 
-fn do_step(grid: &mut [Vec<i32>]) -> usize {
+fn do_step(grid: &mut Vec<Vec<i32>>) -> usize {
     let height = grid.len();
     let width = grid[0].len();
 
@@ -90,7 +90,7 @@ impl Day for D11 {
 
     fn solve_part2(&self, input: &str) -> Option<String> {
         let mut grid = parse(input);
-        let target = grid.len() * grid[0].len();
+        let target = (grid.len() * grid[0].len()) as usize;
 
         let mut i = 1;
         loop {

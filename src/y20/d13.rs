@@ -66,9 +66,8 @@ impl Day for D13 {
                 continue;
             }
             let time: i128 = t.parse().unwrap();
-            let until_next = time - floor_mod(wait, time);
-            if until_next < minimum_time {
-                minimum_time = until_next;
+            if time - floor_mod(wait, time) < minimum_time {
+                minimum_time = time - floor_mod(wait, time);
                 minimum_bus = time;
             }
         }
@@ -82,7 +81,8 @@ impl Day for D13 {
 
         let mut equations: Vec<(i128, i128)> = Vec::new();
         let base: i128 = times[0].parse().unwrap();
-        for (i, &t) in times.iter().enumerate().skip(1) {
+        for i in 1..times.len() {
+            let t = times[i];
             if t == "x" {
                 continue;
             }

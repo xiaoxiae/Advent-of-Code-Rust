@@ -18,8 +18,10 @@ fn parse(input: &str) -> FxHashMap<String, Vec<String>> {
             continue;
         }
         let (u, v) = line.split_once('-').unwrap();
-        caves.entry(u.to_string()).or_default().push(v.to_string());
-        caves.entry(v.to_string()).or_default().push(u.to_string());
+        caves.entry(u.to_string()).or_default();
+        caves.entry(v.to_string()).or_default();
+        caves.get_mut(u).unwrap().push(v.to_string());
+        caves.get_mut(v).unwrap().push(u.to_string());
     }
     caves
 }

@@ -117,7 +117,9 @@ impl Day for D13 {
                 };
 
                 if x == -1 && y == 0 {
-                    score = score.max(value);
+                    if value > score {
+                        score = value;
+                    }
                 } else if value == 2 {
                     blocks += 1;
                 }

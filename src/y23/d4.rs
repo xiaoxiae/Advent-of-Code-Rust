@@ -8,7 +8,10 @@ pub struct D4;
 
 fn matches(line: &str) -> usize {
     // line.split(maxsplit=2)[-1] => everything after "Card   N:"
-    // Easiest: take substring after the colon.
+    let numbers = line.splitn(3, char::is_whitespace).filter(|s| !s.is_empty());
+    // Reconstruct: Python split(maxsplit=2) skips leading ws and splits on runs,
+    // keeping the remainder. Easiest: take substring after the colon.
+    let _ = numbers;
     let after_colon = line.split_once(':').map(|(_, r)| r).unwrap_or(line).trim();
 
     let (winning_str, have_str) = after_colon.split_once(" | ").unwrap();

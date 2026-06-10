@@ -52,8 +52,10 @@ fn initial_tiles(input: &str) -> FxHashSet<(i32, i32)> {
             y += dy;
         }
 
-        if !tiles.remove(&(x, y)) {
+        if !tiles.contains(&(x, y)) {
             tiles.insert((x, y));
+        } else {
+            tiles.remove(&(x, y));
         }
     }
 

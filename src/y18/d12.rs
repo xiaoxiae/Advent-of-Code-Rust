@@ -13,9 +13,9 @@ fn parse(input: &str) -> (Vec<bool>, FxHashSet<[bool; 5]>) {
     // get the input from line and extend it
     let initial: Vec<bool> = data[0].split(' ').nth(2).unwrap().chars().map(|c| c == '#').collect();
     let mut state: Vec<bool> = Vec::new();
-    state.extend([false; 3]);
+    state.extend(std::iter::repeat(false).take(3));
     state.extend(initial);
-    state.extend([false; 3]);
+    state.extend(std::iter::repeat(false).take(3));
 
     // convert rules that produce plants to a set
     let mut rules: FxHashSet<[bool; 5]> = FxHashSet::default();
@@ -70,12 +70,12 @@ impl Day for D12 {
         }
 
         // sum the result
-        let total: i64 = state
-            .iter()
-            .enumerate()
-            .filter(|(_, &v)| v)
-            .map(|(i, _)| i as i64 + beginning_index)
-            .sum();
+        let mut total: i64 = 0;
+        for (i, &v) in state.iter().enumerate() {
+            if v {
+                total += i as i64 + beginning_index;
+            }
+        }
 
         Some(total.to_string())
     }
@@ -118,7 +118,10 @@ impl Day for D12 {
             // join bits as "1"/"0", drop the last two characters ([:-2]) and
             // interpret as a binary number. We compare the trimmed bit-string,
             // which is equivalent to comparing the integer values.
-            let bits: String = state.iter().map(|&v| if v { '1' } else { '0' }).collect();
+            let mut bits = String::with_capacity(state.len());
+            for &v in &state {
+                bits.push(if v { '1' } else { '0' });
+            }
             // drop last two chars (Python's [:-2])
             let trimmed = &bits[..bits.len().saturating_sub(2)];
             // strip leading zeros to mimic int(..., 2) canonical comparison
@@ -136,12 +139,12 @@ impl Day for D12 {
         }
 
         // sum the result
-        let total: i64 = state
-            .iter()
-            .enumerate()
-            .filter(|(_, &v)| v)
-            .map(|(i, _)| i as i64 + beginning_index)
-            .sum();
+        let mut total: i64 = 0;
+        for (i, &v) in state.iter().enumerate() {
+            if v {
+                total += i as i64 + beginning_index;
+            }
+        }
 
         Some(total.to_string())
     }

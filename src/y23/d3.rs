@@ -13,7 +13,7 @@ fn build_grid(input: &str) -> Vec<Vec<u8>> {
 
     let mut padded: Vec<Vec<u8>> = Vec::with_capacity(lines.len() + 2);
 
-    let width = lines.first().map_or(0, |l| l.len());
+    let width = lines.first().map(|l| l.len()).unwrap_or(0);
 
     // top border row: "." * (len + 2)
     padded.push(vec![b'.'; width + 2]);
@@ -154,11 +154,12 @@ impl Day for D3 {
             }
         }
 
-        let total: i64 = gear_dict
-            .values()
-            .filter(|nums| nums.len() == 2)
-            .map(|nums| nums[0] * nums[1])
-            .sum();
+        let mut total: i64 = 0;
+        for nums in gear_dict.values() {
+            if nums.len() == 2 {
+                total += nums[0] * nums[1];
+            }
+        }
 
         Some(total.to_string())
     }

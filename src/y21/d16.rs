@@ -96,9 +96,27 @@ fn parse_packet_eval(bits: &[u8], pos: &mut usize) -> u64 {
         1 => results.iter().product(),
         2 => *results.iter().min().unwrap(),
         3 => *results.iter().max().unwrap(),
-        5 => (results[0] > results[1]) as u64,
-        6 => (results[0] < results[1]) as u64,
-        7 => (results[0] == results[1]) as u64,
+        5 => {
+            if results[0] > results[1] {
+                1
+            } else {
+                0
+            }
+        }
+        6 => {
+            if results[0] < results[1] {
+                1
+            } else {
+                0
+            }
+        }
+        7 => {
+            if results[0] == results[1] {
+                1
+            } else {
+                0
+            }
+        }
         _ => unreachable!(),
     }
 }

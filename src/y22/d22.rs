@@ -16,7 +16,10 @@ const DELTAS_DIAGONAL: [(i64, i64); 4] = [(1, 1), (1, -1), (-1, -1), (-1, 1)];
 /// Parse input into (field as padded rows of chars, moves, turns, start_x).
 fn parse(input: &str) -> (Vec<Vec<char>>, Vec<i64>, Vec<char>, i64) {
     // Split on first blank line (field \n\n instructions).
-    let (field_part, instr_part) = input.split_once("\n\n").unwrap_or((input, ""));
+    let (field_part, instr_part) = match input.split_once("\n\n") {
+        Some(p) => p,
+        None => (input, ""),
+    };
     let instructions = instr_part.trim();
 
     let mut field: Vec<Vec<char>> = field_part
@@ -51,8 +54,11 @@ fn parse(input: &str) -> (Vec<Vec<char>>, Vec<i64>, Vec<char>, i64) {
     // start x: first non-space char in row 0
     let mut x_start = 0i64;
     if let Some(row0) = field.first() {
-        if let Some(i) = row0.iter().position(|&c| c != ' ') {
-            x_start = i as i64;
+        for (i, &c) in row0.iter().enumerate() {
+            if c != ' ' {
+                x_start = i as i64;
+                break;
+            }
         }
     }
 
@@ -107,10 +113,10 @@ impl Day for D22 {
         let mut x = x_start;
         let mut y = 0i64;
 
-        for (i, &m) in moves.iter().enumerate() {
-            let (nx, ny) = move_forward(x, y, orientation, m);
-            x = nx;
-            y = ny;
+        for i in 0..moves.len() {
+            let r = move_forward(x, y, orientation, moves[i]);
+            x = r.0;
+            y = r.1;
             if i < turns.len() {
                 orientation = rotate(orientation, turns[i]);
             }
@@ -198,7 +204,9 @@ impl Day for D22 {
             }
         }
 
-        let deltas_plus_diag: Vec<(i64, i64)> = [DELTAS, DELTAS_DIAGONAL].concat();
+        let mut deltas_plus_diag: Vec<(i64, i64)> = Vec::new();
+        deltas_plus_diag.extend_from_slice(&DELTAS);
+        deltas_plus_diag.extend_from_slice(&DELTAS_DIAGONAL);
 
         let mut bqueue: std::collections::VecDeque<(i64, i64)> = std::collections::VecDeque::new();
         bqueue.push_back((last_cx, last_cy));
@@ -406,11 +414,11 @@ impl Day for D22 {
         let mut x = x_start;
         let mut y = y_start;
         let mut orientation = 0i64;
-        for (i, &m) in moves.iter().enumerate() {
-            let (nx, ny, no) = move_forward(x, y, orientation, m, &portals);
-            x = nx;
-            y = ny;
-            orientation = no;
+        for i in 0..moves.len() {
+            let r = move_forward(x, y, orientation, moves[i], &portals);
+            x = r.0;
+            y = r.1;
+            orientation = r.2;
             if i < turns.len() {
                 orientation = rotate(orientation, turns[i]);
             }

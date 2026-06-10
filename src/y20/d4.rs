@@ -51,24 +51,27 @@ fn check_passport_part2(passport: &[&str]) -> bool {
 
         match key {
             "byr" => {
-                let Ok(v) = value.parse::<i64>() else {
-                    return false;
+                let v: i64 = match value.parse() {
+                    Ok(n) => n,
+                    Err(_) => return false,
                 };
                 if !(1920..=2002).contains(&v) {
                     return false;
                 }
             }
             "iyr" => {
-                let Ok(v) = value.parse::<i64>() else {
-                    return false;
+                let v: i64 = match value.parse() {
+                    Ok(n) => n,
+                    Err(_) => return false,
                 };
                 if !(2010..=2020).contains(&v) {
                     return false;
                 }
             }
             "eyr" => {
-                let Ok(v) = value.parse::<i64>() else {
-                    return false;
+                let v: i64 = match value.parse() {
+                    Ok(n) => n,
+                    Err(_) => return false,
                 };
                 if !(2020..=2030).contains(&v) {
                     return false;
@@ -76,15 +79,17 @@ fn check_passport_part2(passport: &[&str]) -> bool {
             }
             "hgt" => {
                 if value.len() >= 2 && &value[value.len() - 2..] == "cm" {
-                    let Ok(num) = value[..value.len() - 2].parse::<i64>() else {
-                        return false;
+                    let num: i64 = match value[..value.len() - 2].parse() {
+                        Ok(n) => n,
+                        Err(_) => return false,
                     };
                     if !(150..=193).contains(&num) {
                         return false;
                     }
                 } else if value.len() >= 2 && &value[value.len() - 2..] == "in" {
-                    let Ok(num) = value[..value.len() - 2].parse::<i64>() else {
-                        return false;
+                    let num: i64 = match value[..value.len() - 2].parse() {
+                        Ok(n) => n,
+                        Err(_) => return false,
                     };
                     if !(59..=76).contains(&num) {
                         return false;
@@ -128,11 +133,11 @@ impl Day for D4 {
         let mut valid_passports = 0;
         let mut passport: Vec<&str> = Vec::new();
         for line in &lines {
-            if line.is_empty() {
+            if *line == "" {
                 if check_passport_part1(&passport) {
                     valid_passports += 1;
                 }
-                passport.clear();
+                passport = Vec::new();
             } else {
                 passport.push(line);
             }
@@ -151,11 +156,11 @@ impl Day for D4 {
         let mut valid_passports = 0;
         let mut passport: Vec<&str> = Vec::new();
         for line in &lines {
-            if line.is_empty() {
+            if *line == "" {
                 if check_passport_part2(&passport) {
                     valid_passports += 1;
                 }
-                passport.clear();
+                passport = Vec::new();
             } else {
                 passport.push(line);
             }

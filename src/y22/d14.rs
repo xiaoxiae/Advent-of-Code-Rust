@@ -13,12 +13,22 @@ fn parse(a: &str) -> (i64, i64) {
     (x, y)
 }
 
+fn sign(a: i64) -> i64 {
+    if a < 0 {
+        -1
+    } else if a == 0 {
+        0
+    } else {
+        1
+    }
+}
+
 fn return_points_between(a: &str, b: &str) -> Vec<(i64, i64)> {
     let (mut x1, mut y1) = parse(a);
     let (x2, y2) = parse(b);
 
-    let dx = (x2 - x1).signum();
-    let dy = (y2 - y1).signum();
+    let dx = sign(x2 - x1);
+    let dy = sign(y2 - y1);
 
     let mut coords = vec![(x1, y1)];
     while (x1, y1) != (x2, y2) {
@@ -100,9 +110,14 @@ impl Day for D14 {
         let (mut cave, max_y) = build_cave(input);
 
         let mut sand = 0i64;
-        while let Some(coord) = simulate_fall_1(&cave, max_y) {
-            cave.insert(coord, 'o');
-            sand += 1;
+        loop {
+            match simulate_fall_1(&cave, max_y) {
+                Some(coord) => {
+                    cave.insert(coord, 'o');
+                    sand += 1;
+                }
+                None => break,
+            }
         }
 
         Some(sand.to_string())

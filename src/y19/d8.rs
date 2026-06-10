@@ -59,8 +59,11 @@ impl Day for D8 {
         let mut out = String::new();
         for y in 0..H {
             for x in 0..W {
-                if let Some(&p) = image[y][x].iter().find(|&&p| p != 2) {
-                    out.push(if p != 0 { 'O' } else { ' ' });
+                for &p in &image[y][x] {
+                    if p != 2 {
+                        out.push(if p != 0 { 'O' } else { ' ' });
+                        break;
+                    }
                 }
             }
             out.push('\n');

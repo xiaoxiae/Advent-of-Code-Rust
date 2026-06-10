@@ -10,7 +10,7 @@ pub struct D13;
 fn _reflective(array: &[Vec<u8>], row: usize) -> bool {
     let n = array.len();
     // Python: min(row + 1, len(array) - row - 1)
-    let limit = (row + 1).min(n - row - 1);
+    let limit = std::cmp::min(row + 1, n - row - 1);
     for i in 0..limit {
         if array[row - i] != array[row + i + 1] {
             return false;
@@ -76,7 +76,7 @@ fn smudged_reflective_score(pattern: &[Vec<u8>]) -> i64 {
     let baseline: FxHashSet<i64> = reflective_scores(&pattern).into_iter().collect();
 
     let height = pattern.len();
-    let width = pattern.first().map_or(0, Vec::len);
+    let width = if height > 0 { pattern[0].len() } else { 0 };
 
     for y in 0..height {
         for x in 0..width {

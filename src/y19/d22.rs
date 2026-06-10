@@ -36,9 +36,11 @@ impl Day for D22 {
                     let value = value as usize;
                     let mut new_deck = vec![0usize; len];
                     let mut i = 0usize;
-                    for src in 0..len {
+                    let mut src = 0usize;
+                    while src < len {
                         new_deck[i % len] = deck[src];
                         i += value;
+                        src += 1;
                     }
                     deck = new_deck;
                 }

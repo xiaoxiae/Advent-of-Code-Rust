@@ -11,9 +11,10 @@ type Image = FxHashMap<Coordinate, u8>;
 
 fn yield_change_coordinates(image: &Image) -> FxHashSet<Coordinate> {
     let mut coordinates = FxHashSet::default();
+    let d = 1;
     for &(x, y) in image.keys() {
-        for dx in -1..=1 {
-            for dy in -1..=1 {
+        for dx in -d..=d {
+            for dy in -d..=d {
                 coordinates.insert((x + dx, y + dy));
             }
         }

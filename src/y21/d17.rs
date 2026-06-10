@@ -34,8 +34,12 @@ impl Day for D17 {
     fn solve_part2(&self, input: &str) -> Option<String> {
         let (x1, x2, y1, y2) = parse(input);
 
-        let (x1, x2) = (x1.min(x2), x1.max(x2));
-        let (y1, y2) = (y1.min(y2), y1.max(y2));
+        let x1 = x1.min(x2);
+        let x2_ = x1.max(x2);
+        let x2 = x2_;
+        let y1_ = y1.min(y2);
+        let y2 = y1.max(y2);
+        let y1 = y1_;
 
         let is_within_range = |mut xv: i64, mut yv: i64| -> bool {
             let mut x = 0i64;

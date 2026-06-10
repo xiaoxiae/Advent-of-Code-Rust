@@ -60,7 +60,11 @@ fn bfs(scan: &[Vec<u8>], start: (usize, usize), end: (usize, usize)) -> Option<i
     }
 
     let v = visited[end.1][end.0];
-    (v != -1).then_some(v)
+    if v == -1 {
+        None
+    } else {
+        Some(v)
+    }
 }
 
 impl Day for D12 {

@@ -52,9 +52,11 @@ fn solve(grid: &[Vec<i64>], part2: bool) -> i64 {
                 }
                 nc = c + 1;
             } else {
-                // can't turn in less than 4 (besides start)
-                if part2 && c <= 3 && (dx, dy) != (0, 0) {
-                    continue;
+                if part2 {
+                    // can't turn in less than 4 (besides start)
+                    if c <= 3 && (dx, dy) != (0, 0) {
+                        continue;
+                    }
                 }
                 nc = 1;
             }

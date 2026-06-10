@@ -51,10 +51,10 @@ fn get_shifts(shifts: &Scanner, scanner: &Scanner) -> Vec<(Coordinate, Scanner)>
             let dy = y1 - y2;
             let dz = z1 - z2;
 
-            let shifted = scanner
-                .iter()
-                .map(|&(x, y, z)| (x + dx, y + dy, z + dz))
-                .collect();
+            let mut shifted = Vec::with_capacity(scanner.len());
+            for &(x, y, z) in scanner {
+                shifted.push((x + dx, y + dy, z + dz));
+            }
             new_shifts.push(((dx, dy, dz), shifted));
         }
     }
@@ -63,9 +63,15 @@ fn get_shifts(shifts: &Scanner, scanner: &Scanner) -> Vec<(Coordinate, Scanner)>
 
 /// Return the number of overlapping beacons for the scanners.
 fn count_overlapping_beacons(s1: &Scanner, s2: &Scanner) -> usize {
-    s1.iter()
-        .map(|a| s2.iter().filter(|b| *b == a).count())
-        .sum()
+    let mut total = 0usize;
+    for a in s1 {
+        for b in s2 {
+            if a == b {
+                total += 1;
+            }
+        }
+    }
+    total
 }
 
 /// Find the correct orientation of the incorrect scanner, given a correct one.
@@ -159,7 +165,12 @@ impl Day for D19 {
     fn solve_part1(&self, input: &str) -> Option<String> {
         let (scanners, _positions) = resolve(input);
 
-        let beacons: FxHashSet<Coordinate> = scanners.iter().flatten().copied().collect();
+        let mut beacons: FxHashSet<Coordinate> = FxHashSet::default();
+        for scanner in &scanners {
+            for &beacon in scanner {
+                beacons.insert(beacon);
+            }
+        }
 
         Some(beacons.len().to_string())
     }
@@ -168,11 +179,15 @@ impl Day for D19 {
         let (_scanners, positions) = resolve(input);
 
         let n = positions.len();
-        let max_distance = (0..n)
-            .flat_map(|i| ((i + 1)..n).map(move |j| (i, j)))
-            .map(|(i, j)| distance(positions[i], positions[j]))
-            .max()
-            .unwrap_or(0);
+        let mut max_distance = 0i64;
+        for i in 0..n {
+            for j in (i + 1)..n {
+                let d = distance(positions[i], positions[j]);
+                if d > max_distance {
+                    max_distance = d;
+                }
+            }
+        }
 
         Some(max_distance.to_string())
     }

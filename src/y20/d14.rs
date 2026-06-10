@@ -51,9 +51,11 @@ impl Day for D14 {
                 let mut floats: Vec<usize> = Vec::new();
 
                 for (i, c) in mask.iter().rev().enumerate() {
-                    if *c == '1' {
-                        index = index & (ones ^ (1u64 << i)) | (1u64 << i);
-                    } else if *c == 'X' {
+                    if *c != 'X' {
+                        if *c == '1' {
+                            index = index & (ones ^ (1u64 << i)) | (1u64 << i);
+                        }
+                    } else {
                         floats.push(i);
                     }
                 }

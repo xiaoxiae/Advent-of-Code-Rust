@@ -53,14 +53,15 @@ fn kind_part2(hand: &[char]) -> i32 {
 
     // The optimal substitution is to turn every joker into the most common
     // non-joker card (or, for the all-joker hand, into a single value).
-    let non_jokers: Vec<char> = hand.iter().copied().filter(|&c| c != 'J').collect();
+    let non_jokers: Vec<char> = hand.iter().cloned().filter(|&c| c != 'J').collect();
 
     if non_jokers.is_empty() {
         // All jokers -> five of a kind.
         return 6;
     }
 
-    let mut best_occ = occurrences(&non_jokers);
+    let occ = occurrences(&non_jokers);
+    let mut best_occ = occ.clone();
     // Add the jokers to the largest group.
     best_occ[0] += jokers;
     kind_from_occ(&best_occ)
@@ -93,11 +94,11 @@ fn solve(input: &str, strength: &str, joker: bool) -> i64 {
         ia.cmp(&ib)
     });
 
-    hands
-        .iter()
-        .enumerate()
-        .map(|(i, (_, bid))| (i as i64 + 1) * bid)
-        .sum()
+    let mut total: i64 = 0;
+    for (i, (_, bid)) in hands.iter().enumerate() {
+        total += (i as i64 + 1) * bid;
+    }
+    total
 }
 
 impl Day for D7 {

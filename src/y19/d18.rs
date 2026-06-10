@@ -22,7 +22,7 @@ fn parse(input: &str) -> (Vec<Vec<char>>, (i32, i32), usize) {
             if c == '@' {
                 pos = (x as i32, y as i32);
                 c = '.';
-            } else if c.is_ascii_lowercase() {
+            } else if ('a'..='z').contains(&c) {
                 key_count += 1;
             }
             row.push(c);
@@ -68,7 +68,7 @@ impl Day for D18 {
 
                 let ch = area[y_n as usize][x_n as usize];
 
-                if ch.is_ascii_lowercase() {
+                if ('a'..='z').contains(&ch) {
                     // walking over a key, add it to the keys set
                     let mut new_keys = keys.clone();
                     if !new_keys.contains(&ch) {
@@ -83,7 +83,7 @@ impl Day for D18 {
                         stack.push_back((x_n, y_n, steps + 1, new_keys));
                     }
                 } else if ch == '.'
-                    || (ch.is_ascii_uppercase()
+                    || (('A'..='Z').contains(&ch)
                         && keys.contains(&ch.to_ascii_lowercase()))
                 {
                     stack.push_back((x_n, y_n, steps + 1, keys.clone()));
@@ -137,11 +137,11 @@ impl Day for D18 {
 
                     while positions[i] < sequence.len() {
                         let ch = sequence[positions[i]];
-                        if ch.is_ascii_lowercase() {
+                        if ('a'..='z').contains(&ch) {
                             keys.insert(ch);
                             positions[i] += 1;
                             was_changed = true;
-                        } else if ch.is_ascii_uppercase() {
+                        } else if ('A'..='Z').contains(&ch) {
                             if !keys.contains(&ch.to_ascii_lowercase()) {
                                 break;
                             }
@@ -156,10 +156,13 @@ impl Day for D18 {
                 }
 
                 // if there are no more doors, evaluate the combination score
-                let all_done = combination
-                    .iter()
-                    .enumerate()
-                    .all(|(i, c)| positions[i] == c.1.len());
+                let mut all_done = true;
+                for (i, c) in combination.iter().enumerate() {
+                    if positions[i] != c.1.len() {
+                        all_done = false;
+                        break;
+                    }
+                }
                 if all_done {
                     let steps: u32 = combination.iter().map(|c| c.0).sum();
                     if minimum_steps.is_none_or(|m| m > steps) {
@@ -191,7 +194,7 @@ fn yield_sequences(area: &[Vec<char>], pos: (i32, i32)) -> Vec<(u32, Vec<char>)>
         explored[y as usize][x as usize] = true;
 
         let ch = area[y as usize][x as usize];
-        if ch.is_ascii_lowercase() {
+        if ('a'..='z').contains(&ch) {
             key_count += 1;
         }
 
@@ -229,7 +232,7 @@ fn yield_sequences(area: &[Vec<char>], pos: (i32, i32)) -> Vec<(u32, Vec<char>)>
 
             let ch = area[y_n as usize][x_n as usize];
 
-            if ch.is_ascii_lowercase() {
+            if ('a'..='z').contains(&ch) {
                 // walking over a key
                 let mut new_keys = keys.clone();
                 if !new_keys.contains(&ch) {
@@ -247,7 +250,7 @@ fn yield_sequences(area: &[Vec<char>], pos: (i32, i32)) -> Vec<(u32, Vec<char>)>
                 }
             } else if ch == '.' {
                 queue.push_back((x_n, y_n, steps + 1, keys.clone(), sequence.clone()));
-            } else if ch.is_ascii_uppercase() {
+            } else if ('A'..='Z').contains(&ch) {
                 let mut new_seq = sequence.clone();
                 new_seq.push(ch);
                 queue.push_back((x_n, y_n, steps + 1, keys.clone(), new_seq));

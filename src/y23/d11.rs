@@ -31,9 +31,13 @@ fn solve(input: &str, expansions: i64) -> i64 {
 
     let mut empty_columns: FxHashSet<usize> = FxHashSet::default();
     for x in 0..width {
-        let has_galaxy = row_bytes
-            .iter()
-            .any(|rb| x < rb.len() && rb[x] == b'#');
+        let mut has_galaxy = false;
+        for rb in &row_bytes {
+            if x < rb.len() && rb[x] == b'#' {
+                has_galaxy = true;
+                break;
+            }
+        }
         if !has_galaxy {
             empty_columns.insert(x);
         }

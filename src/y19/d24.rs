@@ -37,13 +37,10 @@ fn evolve(bugs: &[Vec<char>]) -> Grid {
                 let yn = y as i32 + yd;
                 let xn = x as i32 + xd;
 
-                if 0 <= yn
-                    && yn < height as i32
-                    && 0 <= xn
-                    && xn < width as i32
-                    && bugs[yn as usize][xn as usize] == '#'
-                {
-                    adjacent += 1;
+                if 0 <= yn && yn < height as i32 && 0 <= xn && xn < width as i32 {
+                    if bugs[yn as usize][xn as usize] == '#' {
+                        adjacent += 1;
+                    }
                 }
             }
 
@@ -74,8 +71,10 @@ fn run(input: &str) -> u64 {
         bugs = evolve(&bugs);
         let string = to_string(&bugs);
 
-        if !explored.insert(string) {
+        if explored.contains(&string) {
             return score(&bugs);
+        } else {
+            explored.insert(string);
         }
     }
 }

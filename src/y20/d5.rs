@@ -37,15 +37,23 @@ fn seat_id(line: &str) -> i64 {
 
 impl Day for D5 {
     fn solve_part1(&self, input: &str) -> Option<String> {
-        let m = input.trim().lines().map(seat_id).max().unwrap();
+        let m = input
+            .trim()
+            .lines()
+            .map(seat_id)
+            .max()
+            .unwrap();
         Some(m.to_string())
     }
 
     fn solve_part2(&self, input: &str) -> Option<String> {
         let mut ids: Vec<i64> = input.trim().lines().map(seat_id).collect();
         ids.sort();
-        ids.windows(2)
-            .find(|w| w[0] != w[1] - 1)
-            .map(|w| (w[0] + 1).to_string())
+        for i in 0..ids.len() - 1 {
+            if ids[i] != ids[i + 1] - 1 {
+                return Some((ids[i] + 1).to_string());
+            }
+        }
+        None
     }
 }

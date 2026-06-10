@@ -22,9 +22,9 @@ fn parse(input: &str) -> FxHashMap<String, FxHashMap<String, i64>> {
             continue;
         }
 
-        let mut it = line.splitn(2, " bags contain ");
-        let bag = it.next().unwrap();
-        let spec = it.next().unwrap();
+        let parts: Vec<&str> = line.splitn(2, " bags contain ").collect();
+        let bag = parts[0];
+        let spec = parts[1];
 
         for other in spec.split(", ") {
             // .strip(".").strip("bag").strip("bags").strip()
@@ -33,15 +33,19 @@ fn parse(input: &str) -> FxHashMap<String, FxHashMap<String, i64>> {
             let other = strip_chars(other, "bags");
             let other = other.trim();
 
-            let inner = bags.entry(bag.to_string()).or_default();
+            if other == "no other" {
+                bags.entry(bag.to_string()).or_default();
+            } else {
+                bags.entry(bag.to_string()).or_default();
 
-            if other != "no other" {
                 // count, o = other.split(" ", 1)
                 let mut it = other.splitn(2, ' ');
                 let count = it.next().unwrap();
                 let o = it.next().unwrap();
 
-                inner.insert(o.to_string(), count.parse::<i64>().unwrap());
+                bags.get_mut(bag)
+                    .unwrap()
+                    .insert(o.to_string(), count.parse::<i64>().unwrap());
             }
         }
     }
@@ -76,10 +80,11 @@ fn recursive_sum(bags: &FxHashMap<String, FxHashMap<String, i64>>, bag: &str) ->
         return 0;
     }
 
-    inner
-        .iter()
-        .map(|(b, i)| recursive_sum(bags, b) * i + i)
-        .sum()
+    let mut total = 0i64;
+    for (b, i) in inner.iter() {
+        total += recursive_sum(bags, b) * i + i;
+    }
+    total
 }
 
 impl Day for D7 {
@@ -87,10 +92,12 @@ impl Day for D7 {
         let bags = parse(input);
         let target = "shiny gold";
 
-        let count = bags
-            .keys()
-            .filter(|bag| contains_target(&bags, bag, target))
-            .count();
+        let mut count = 0i64;
+        for bag in bags.keys() {
+            if contains_target(&bags, bag, target) {
+                count += 1;
+            }
+        }
 
         Some(count.to_string())
     }

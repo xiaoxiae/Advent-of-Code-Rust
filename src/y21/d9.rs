@@ -25,18 +25,26 @@ fn in_bounds(grid: &[Vec<i32>], x: i32, y: i32) -> bool {
 }
 
 fn get_neighbours(grid: &[Vec<i32>], x: i32, y: i32) -> Vec<(i32, i32)> {
-    NEIGHBOURS
-        .iter()
-        .map(|(dx, dy)| (x + dx, y + dy))
-        .filter(|&(nx, ny)| in_bounds(grid, nx, ny))
-        .collect()
+    let mut n = Vec::new();
+    for (dx, dy) in NEIGHBOURS {
+        let nx = x + dx;
+        let ny = y + dy;
+        if !in_bounds(grid, nx, ny) {
+            continue;
+        }
+        n.push((nx, ny));
+    }
+    n
 }
 
 fn is_lowpoint(grid: &[Vec<i32>], x: i32, y: i32) -> bool {
     let val = grid[y as usize][x as usize];
-    get_neighbours(grid, x, y)
-        .into_iter()
-        .all(|(nx, ny)| grid[ny as usize][nx as usize] > val)
+    for (nx, ny) in get_neighbours(grid, x, y) {
+        if grid[ny as usize][nx as usize] <= val {
+            return false;
+        }
+    }
+    true
 }
 
 impl Day for D9 {

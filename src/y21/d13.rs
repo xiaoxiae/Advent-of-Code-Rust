@@ -10,24 +10,19 @@ pub struct D13;
 fn parse(input: &str) -> (Vec<[i64; 2]>, Vec<(char, i64)>) {
     let (dots_str, folds_str) = input.split_once("\n\n").unwrap();
 
-    let dots = dots_str
-        .lines()
-        .map(|dot| {
-            let (x, y) = dot.split_once(',').unwrap();
-            [x.parse().unwrap(), y.parse().unwrap()]
-        })
-        .collect();
+    let mut dots = Vec::new();
+    for dot in dots_str.lines() {
+        let (x, y) = dot.split_once(',').unwrap();
+        dots.push([x.parse().unwrap(), y.parse().unwrap()]);
+    }
 
-    let folds = folds_str
-        .lines()
-        .filter(|l| l.starts_with("fold along "))
-        .map(|fold| {
-            // strip "fold along " prefix (11 chars), then split on '='
-            let rest = &fold[11..];
-            let (coord, val_str) = rest.split_once('=').unwrap();
-            (coord.chars().next().unwrap(), val_str.parse().unwrap())
-        })
-        .collect();
+    let mut folds = Vec::new();
+    for fold in folds_str.lines().filter(|l| l.starts_with("fold along ")) {
+        // strip "fold along " prefix (11 chars), then split on '='
+        let rest = &fold[11..];
+        let (coord, val_str) = rest.split_once('=').unwrap();
+        folds.push((coord.chars().next().unwrap(), val_str.parse().unwrap()));
+    }
 
     (dots, folds)
 }

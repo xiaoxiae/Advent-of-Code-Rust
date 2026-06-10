@@ -14,7 +14,7 @@ impl Day for D1 {
                 continue;
             }
             let first = numerics[0];
-            let last = *numerics.last().unwrap();
+            let last = numerics[numerics.len() - 1];
             total += (first * 10 + last) as i64;
         }
         Some(total.to_string())
@@ -47,7 +47,7 @@ impl Day for D1 {
             if numbers.is_empty() {
                 continue;
             }
-            total += 10 * numbers[0] + numbers.last().unwrap();
+            total += 10 * numbers[0] + numbers[numbers.len() - 1];
         }
         Some(total.to_string())
     }

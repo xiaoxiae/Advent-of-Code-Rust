@@ -83,7 +83,10 @@ impl Day for D19 {
             total: &mut i64,
         ) {
             if workflow == "A" {
-                let local_total: i64 = d.values().map(|(a, b)| b - a + 1).product();
+                let mut local_total: i64 = 1;
+                for (_k, (a, b)) in d.iter() {
+                    local_total *= b - a + 1;
+                }
                 *total += local_total;
                 return;
             } else if workflow == "R" {

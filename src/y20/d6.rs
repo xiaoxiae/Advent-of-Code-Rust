@@ -9,33 +9,29 @@ pub struct D6;
 impl Day for D6 {
     fn solve_part1(&self, input: &str) -> Option<String> {
         let input = input.trim();
-        let total: usize = input
-            .split("\n\n")
-            .map(|group| {
-                group
-                    .chars()
-                    .filter(|&c| c != ' ' && c != '\n')
-                    .collect::<FxHashSet<char>>()
-                    .len()
-            })
-            .sum();
+        let mut total = 0usize;
+        for group in input.split("\n\n") {
+            let set: FxHashSet<char> = group
+                .chars()
+                .filter(|&c| c != ' ' && c != '\n')
+                .collect();
+            total += set.len();
+        }
         Some(total.to_string())
     }
 
     fn solve_part2(&self, input: &str) -> Option<String> {
         let input = input.trim();
-        let total: usize = input
-            .split("\n\n")
-            .map(|group| {
-                let mut all_yes: FxHashSet<char> = ('a'..='z').collect();
-                for line in group.split('\n') {
-                    let line_set: FxHashSet<char> =
-                        line.chars().filter(|&c| c != ' ').collect();
-                    all_yes = all_yes.intersection(&line_set).copied().collect();
-                }
-                all_yes.len()
-            })
-            .sum();
+        let mut total = 0usize;
+        for group in input.split("\n\n") {
+            let mut all_yes: FxHashSet<char> = ('a'..='z').collect();
+            for line in group.split('\n') {
+                let line_set: FxHashSet<char> =
+                    line.chars().filter(|&c| c != ' ').collect();
+                all_yes = all_yes.intersection(&line_set).copied().collect();
+            }
+            total += all_yes.len();
+        }
         Some(total.to_string())
     }
 }

@@ -28,6 +28,15 @@ fn trace_wire(instructions: &str) -> Vec<(i64, i64)> {
     path
 }
 
+/// Return the signum of the number.
+fn sign(number: i64) -> i64 {
+    match number.cmp(&0) {
+        std::cmp::Ordering::Less => -1,
+        std::cmp::Ordering::Equal => 0,
+        std::cmp::Ordering::Greater => 1,
+    }
+}
+
 impl Day for D3 {
     fn solve_part1(&self, input: &str) -> Option<String> {
         let lines: Vec<&str> = input.trim().lines().collect();
@@ -75,8 +84,8 @@ impl Day for D3 {
                         }
                     }
 
-                    x += (p1e.0 - x).signum();
-                    y += (p1e.1 - y).signum();
+                    x += sign(p1e.0 - x);
+                    y += sign(p1e.1 - y);
                 }
             }
         }
@@ -133,8 +142,8 @@ impl Day for D3 {
                         }
                     }
 
-                    x += (p1e.0 - x).signum();
-                    y += (p1e.1 - y).signum();
+                    x += sign(p1e.0 - x);
+                    y += sign(p1e.1 - y);
                 }
             }
         }

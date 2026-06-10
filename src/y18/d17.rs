@@ -158,8 +158,10 @@ fn recursion(x: isize, y: usize, world: &mut Vec<Vec<u8>>) {
     if get(world, x, y + 1) == 1 || get(world, x, y + 1) == 3 {
         let (b_min, b_max, b_min_of, b_max_of) = bounds(x, y, world);
         let fill = if b_min_of || b_max_of { 2 } else { 3 };
-        for flow_x in b_min..=b_max {
+        let mut flow_x = b_min;
+        while flow_x <= b_max {
             set(world, flow_x, y, fill);
+            flow_x += 1;
         }
 
         // if either of the sides overflowed, recursively fall from that side
@@ -197,7 +199,7 @@ impl Day for D17 {
         // count the total number of water (flowing 2 or still 3)
         let total: usize = world
             .iter()
-            .flatten()
+            .flat_map(|line| line.iter())
             .filter(|&&n| n == 2 || n == 3)
             .count();
 
@@ -210,7 +212,7 @@ impl Day for D17 {
         // count the number of still water (3)
         let total: usize = world
             .iter()
-            .flatten()
+            .flat_map(|line| line.iter())
             .filter(|&&n| n == 3)
             .count();
 

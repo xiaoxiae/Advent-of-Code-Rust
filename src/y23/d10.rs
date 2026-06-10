@@ -80,7 +80,7 @@ fn build_graph(
 
         let keys: Vec<(i32, i32)> = graph.keys().copied().collect();
         for k in keys {
-            if graph.get(&k).is_some_and(|v| v.len() == 1) {
+            if graph.get(&k).map_or(false, |v| v.len() == 1) {
                 deleted = true;
                 graph.remove(&k);
             }

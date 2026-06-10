@@ -22,11 +22,12 @@ fn parse(input: &str) -> Vec<VecDeque<i64>> {
 }
 
 fn score(deck: &VecDeque<i64>) -> i64 {
-    deck.iter()
-        .rev()
-        .enumerate()
-        .map(|(i, card)| card * (i + 1) as i64)
-        .sum()
+    let n = deck.len();
+    let mut total = 0i64;
+    for i in 1..=n {
+        total += deck[n - i] * i as i64;
+    }
+    total
 }
 
 /// Returns (winner, (h1, h2)) where winner is 0 or 1.

@@ -28,11 +28,14 @@ fn step(c: &mut Intcode, input_value: i64) -> i64 {
 
 /// Reverse of a move (the input that undoes it).
 fn reverse(move_: i64) -> i64 {
-    match move_ {
-        2 => 1,
-        1 => 2,
-        3 => 4,
-        _ => 3,
+    if move_ == 2 {
+        1
+    } else if move_ == 1 {
+        2
+    } else if move_ == 3 {
+        4
+    } else {
+        3
     }
 }
 
@@ -104,7 +107,9 @@ impl Day for D15 {
             while let Some(moves) = stack.pop() {
                 let (mut x, mut y) = (0i64, 0i64);
 
-                max_distance = max_distance.max(moves.len());
+                if moves.len() > max_distance {
+                    max_distance = moves.len();
+                }
 
                 for &move_ in &moves {
                     step(computer, move_);

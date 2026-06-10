@@ -36,10 +36,18 @@ impl Day for D10 {
                 point[0] += point[2];
                 point[1] += point[3];
 
-                x_min = x_min.min(point[0]);
-                x_max = x_max.max(point[0]);
-                y_min = y_min.min(point[1]);
-                y_max = y_max.max(point[1]);
+                if x_min > point[0] {
+                    x_min = point[0];
+                }
+                if x_max < point[0] {
+                    x_max = point[0];
+                }
+                if y_min > point[1] {
+                    y_min = point[1];
+                }
+                if y_max < point[1] {
+                    y_max = point[1];
+                }
             }
 
             if x_max - x_min < min_x_delta {
@@ -53,10 +61,18 @@ impl Day for D10 {
                     point[0] -= point[2];
                     point[1] -= point[3];
 
-                    bx_min = bx_min.min(point[0]);
-                    bx_max = bx_max.max(point[0]);
-                    by_min = by_min.min(point[1]);
-                    by_max = by_max.max(point[1]);
+                    if bx_min > point[0] {
+                        bx_min = point[0];
+                    }
+                    if bx_max < point[0] {
+                        bx_max = point[0];
+                    }
+                    if by_min > point[1] {
+                        by_min = point[1];
+                    }
+                    if by_max < point[1] {
+                        by_max = point[1];
+                    }
                 }
 
                 // build the board to display the message on
@@ -105,8 +121,12 @@ impl Day for D10 {
                 point[0] += point[2];
                 point[1] += point[3];
 
-                x_min = x_min.min(point[0]);
-                x_max = x_max.max(point[0]);
+                if x_min > point[0] {
+                    x_min = point[0];
+                }
+                if x_max < point[0] {
+                    x_max = point[0];
+                }
             }
 
             counter += 1;

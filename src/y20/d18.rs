@@ -41,7 +41,11 @@ fn evaluate(expression: &[String], plus_prec: i64, times_prec: i64) -> i64 {
         } else if term == "(" {
             operator_stack.push("(".to_string());
         } else if term == ")" {
-            while operator_stack.last().is_some_and(|o| is_operator(o)) {
+            while operator_stack
+                .last()
+                .map(|o| is_operator(o))
+                .unwrap_or(false)
+            {
                 let op = operator_stack.pop().unwrap();
                 let b = number_stack.pop().unwrap();
                 let a = number_stack.pop().unwrap();

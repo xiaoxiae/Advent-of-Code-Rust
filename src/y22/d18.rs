@@ -97,7 +97,8 @@ impl Day for D18 {
                     total += 1;
                     continue;
                 }
-                if visited.insert(n) {
+                if !visited.contains(&n) {
+                    visited.insert(n);
                     queue.push(n);
                 }
             }

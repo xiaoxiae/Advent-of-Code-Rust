@@ -20,8 +20,15 @@ impl Day for D7 {
                 c.input(input_value);
                 // run until the single output; the amplifier programs each
                 // produce exactly one output before halting.
-                if let Step::Output(v) = c.run() {
-                    input_value = v;
+                loop {
+                    match c.run() {
+                        Step::Output(v) => {
+                            input_value = v;
+                            break;
+                        }
+                        Step::Halt => break,
+                        Step::NeedInput => break,
+                    }
                 }
             }
 
@@ -42,8 +49,8 @@ impl Day for D7 {
                 (0..5).map(|_| Intcode::new(&prog)).collect();
 
             // queue the phases first
-            for (amp, &phase) in amplifiers.iter_mut().zip(&perm) {
-                amp.input(phase);
+            for i in 0..5 {
+                amplifiers[i].input(perm[i]);
             }
 
             let mut input_value = 0;

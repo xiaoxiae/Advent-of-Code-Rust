@@ -29,25 +29,40 @@ fn parse(input: &str) -> (Vec<(String, Vec<(i64, i64)>)>, Vec<i64>, Vec<Vec<i64>
         .map(|x| x.parse::<i64>().unwrap())
         .collect();
 
-    let tickets: Vec<Vec<i64>> = lines[i + 5..]
-        .iter()
-        .map(|ticket| {
+    let mut tickets = Vec::new();
+    for ticket in &lines[i + 5..] {
+        tickets.push(
             ticket
                 .split(',')
                 .map(|x| x.parse::<i64>().unwrap())
-                .collect()
-        })
-        .collect();
+                .collect::<Vec<i64>>(),
+        );
+    }
 
     (rules, my_ticket, tickets)
 }
 
 /// Whether `value` is valid for any rule (r=None) or a specific rule.
 fn is_valid(rules: &[(String, Vec<(i64, i64)>)], value: i64, r: Option<usize>) -> bool {
-    let in_range = |&(lo, hi): &(i64, i64)| lo <= value && value <= hi;
     match r {
-        None => rules.iter().any(|(_, ranges)| ranges.iter().any(in_range)),
-        Some(idx) => rules[idx].1.iter().any(in_range),
+        None => {
+            for (_, ranges) in rules {
+                for &(lo, hi) in ranges {
+                    if lo <= value && value <= hi {
+                        return true;
+                    }
+                }
+            }
+            false
+        }
+        Some(idx) => {
+            for &(lo, hi) in &rules[idx].1 {
+                if lo <= value && value <= hi {
+                    return true;
+                }
+            }
+            false
+        }
     }
 }
 

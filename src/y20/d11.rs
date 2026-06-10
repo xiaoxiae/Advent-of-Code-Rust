@@ -90,7 +90,7 @@ fn simulate(
 
     lines
         .iter()
-        .flatten()
+        .flat_map(|row| row.iter())
         .filter(|&&c| c == '#')
         .count()
 }

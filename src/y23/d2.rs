@@ -80,17 +80,20 @@ fn power(line: &str) -> i64 {
 
 impl Day for D2 {
     fn solve_part1(&self, input: &str) -> Option<String> {
-        let possible_games: i64 = input
-            .lines()
-            .enumerate()
-            .filter(|(_, line)| is_possible(line))
-            .map(|(i, _)| i as i64 + 1)
-            .sum();
+        let mut possible_games: i64 = 0;
+        for (i, line) in input.lines().enumerate() {
+            if is_possible(line) {
+                possible_games += i as i64 + 1;
+            }
+        }
         Some(possible_games.to_string())
     }
 
     fn solve_part2(&self, input: &str) -> Option<String> {
-        let total_power: i64 = input.lines().map(power).sum();
+        let mut total_power: i64 = 0;
+        for line in input.lines() {
+            total_power += power(line);
+        }
         Some(total_power.to_string())
     }
 }

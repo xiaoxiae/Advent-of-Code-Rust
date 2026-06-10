@@ -29,11 +29,14 @@ fn adds_up_to(numbers: &[i64], target: i64) -> bool {
 /// Returns the first invalid number (the one that is not the sum of two of the
 /// previous `PREAMBLE` numbers).
 fn find_invalid(instructions: &[i64]) -> i64 {
-    for window in instructions.windows(PREAMBLE + 1) {
-        let n = window[PREAMBLE];
-        if !adds_up_to(&window[..PREAMBLE], n) {
+    let mut numbers: Vec<i64> = instructions[..PREAMBLE].to_vec();
+
+    for &n in &instructions[PREAMBLE..] {
+        if !adds_up_to(&numbers, n) {
             return n;
         }
+        numbers.remove(0);
+        numbers.push(n);
     }
     unreachable!()
 }

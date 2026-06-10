@@ -71,9 +71,8 @@ impl Day for D23 {
 
         // next[v] = value of the cup following cup with value v
         let mut next: Vec<usize> = vec![0; max_cups];
-        let len = cups_int.len();
-        for (i, &cup) in cups_int.iter().enumerate() {
-            next[cup] = cups_int[(i + 1) % len];
+        for i in 0..cups_int.len() {
+            next[cups_int[i]] = cups_int[(i + 1) % cups_int.len()];
         }
 
         let mut current = first;

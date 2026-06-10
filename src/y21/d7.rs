@@ -19,10 +19,16 @@ impl Day for D7 {
         let lo = *nums.iter().min().unwrap();
         let hi = *nums.iter().max().unwrap();
 
-        let min_total = (lo..hi)
-            .map(|level| nums.iter().map(|&n| (n - level).abs()).sum::<i64>())
-            .min()
-            .unwrap_or(i64::MAX);
+        let mut min_total = i64::MAX;
+        for level in lo..hi {
+            let mut total = 0;
+            for &n in &nums {
+                total += (n - level).abs();
+            }
+            if total < min_total {
+                min_total = total;
+            }
+        }
 
         Some(min_total.to_string())
     }
@@ -32,17 +38,17 @@ impl Day for D7 {
         let lo = *nums.iter().min().unwrap();
         let hi = *nums.iter().max().unwrap();
 
-        let min_total = (lo..hi)
-            .map(|level| {
-                nums.iter()
-                    .map(|&n| {
-                        let x = (n - level).abs();
-                        x * (x + 1) / 2
-                    })
-                    .sum::<i64>()
-            })
-            .min()
-            .unwrap_or(i64::MAX);
+        let mut min_total = i64::MAX;
+        for level in lo..hi {
+            let mut total = 0;
+            for &n in &nums {
+                let x = (n - level).abs();
+                total += x * (x + 1) / 2;
+            }
+            if total < min_total {
+                min_total = total;
+            }
+        }
 
         Some(min_total.to_string())
     }

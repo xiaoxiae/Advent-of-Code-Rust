@@ -42,16 +42,21 @@ impl Day for D21 {
 
     fn solve_part2(&self, input: &str) -> Option<String> {
         // throw_sums: sum of three d3 throws -> number of ways
-        let mut counts = std::collections::HashMap::new();
-        for a in 1..=3 {
-            for b in 1..=3 {
-                for c in 1..=3 {
-                    *counts.entry(a + b + c).or_insert(0i64) += 1;
+        let mut throw_sums: Vec<(i64, i64)> = Vec::new();
+        {
+            let mut counts = std::collections::HashMap::new();
+            for a in 1..=3 {
+                for b in 1..=3 {
+                    for c in 1..=3 {
+                        *counts.entry(a + b + c).or_insert(0i64) += 1;
+                    }
                 }
             }
+            // preserve insertion order is irrelevant here; collect into vec
+            for (k, v) in counts {
+                throw_sums.push((k, v));
+            }
         }
-        // insertion order is irrelevant here; collect into vec
-        let throw_sums: Vec<(i64, i64)> = counts.into_iter().collect();
 
         fn recursive_count(
             scores: &mut [i64; 2],

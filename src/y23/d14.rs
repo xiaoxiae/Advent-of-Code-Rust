@@ -76,11 +76,12 @@ fn cycle(array: &mut [Vec<u8>]) {
 }
 
 fn load(array: &[Vec<u8>]) -> usize {
-    array
-        .iter()
-        .enumerate()
-        .map(|(i, row)| row.iter().filter(|&&c| c == b'O').count() * (row.len() - i))
-        .sum()
+    let mut total = 0;
+    for (i, row) in array.iter().enumerate() {
+        let count = row.iter().filter(|&&c| c == b'O').count();
+        total += count * (row.len() - i);
+    }
+    total
 }
 
 impl Day for D14 {

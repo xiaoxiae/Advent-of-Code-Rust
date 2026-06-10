@@ -32,8 +32,8 @@ impl Day for D10 {
         let mut one_jolt = 1;
         let mut three_jolt = 1;
 
-        for w in inst.windows(2) {
-            if w[1] - w[0] == 1 {
+        for i in 0..inst.len() - 1 {
+            if inst[i + 1] - inst[i] == 1 {
                 one_jolt += 1;
             } else {
                 three_jolt += 1;
@@ -48,8 +48,8 @@ impl Day for D10 {
 
         let mut deltas = vec![1i64];
 
-        for w in inst.windows(2) {
-            deltas.push(w[1] - w[0]);
+        for i in 0..inst.len() - 1 {
+            deltas.push(inst[i + 1] - inst[i]);
         }
 
         deltas.push(3);

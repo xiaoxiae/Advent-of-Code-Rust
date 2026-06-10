@@ -92,11 +92,11 @@ fn fill(
     let x = current % side;
     let y = current / side;
 
-    for (idx, (id, image)) in images.iter().enumerate() {
+    for idx in 0..images.len() {
         if used[idx] {
             continue;
         }
-        let id = *id;
+        let (id, ref image) = images[idx];
 
         for symmetric_image in yield_symmetric_images(image) {
             let ok_down = y == 0 || {
@@ -195,11 +195,14 @@ impl Day for D20 {
             let result = count_monsters(&grid);
 
             if result != 0 {
-                let total = waters
-                    .iter()
-                    .flat_map(|row| row.chars())
-                    .filter(|&c| c == '#')
-                    .count();
+                let mut total = 0usize;
+                for row in &waters {
+                    for c in row.chars() {
+                        if c == '#' {
+                            total += 1;
+                        }
+                    }
+                }
                 return Some((total - 15 * result).to_string());
             }
         }

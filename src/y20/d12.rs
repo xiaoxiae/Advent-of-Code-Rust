@@ -58,12 +58,16 @@ impl Day for D12 {
                 'W' => xw -= by,
                 'R' => {
                     for _ in 0..(by / 90) {
-                        (xw, yw) = (yw, -xw);
+                        let (nxw, nyw) = (yw, -xw);
+                        xw = nxw;
+                        yw = nyw;
                     }
                 }
                 'L' => {
                     for _ in 0..(by / 90) {
-                        (xw, yw) = (-yw, xw);
+                        let (nxw, nyw) = (-yw, xw);
+                        xw = nxw;
+                        yw = nyw;
                     }
                 }
                 'F' => {

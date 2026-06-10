@@ -23,9 +23,10 @@ fn energized(grid: &[Vec<u8>], start: (i64, i64), direction: (i64, i64)) -> usiz
     let mut queue: Vec<((i64, i64), (i64, i64))> = vec![(start, direction)];
 
     while let Some(s) = queue.pop() {
-        if !visited.insert(s) {
+        if visited.contains(&s) {
             continue;
         }
+        visited.insert(s);
 
         let ((x, y), (dx, dy)) = s;
         let nx = x + dx;

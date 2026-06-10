@@ -21,7 +21,7 @@ fn parse(input: &str) -> (Vec<i64>, Vec<(String, String, Vec<(i64, i64, i64)>)>)
 
     let mut maps: Vec<(String, String, Vec<(i64, i64, i64)>)> = Vec::new();
 
-    for part in &parts[1..] {
+    for part in parts[1..].iter() {
         let part = part.trim_end_matches('\n');
         if part.trim().is_empty() {
             continue;
@@ -35,7 +35,7 @@ fn parse(input: &str) -> (Vec<i64>, Vec<(String, String, Vec<(i64, i64, i64)>)>)
         let t = hp[2].to_string();
 
         let mut ranges: Vec<(i64, i64, i64)> = Vec::new();
-        for line in &lines[1..] {
+        for line in lines[1..].iter() {
             if line.trim().is_empty() {
                 continue;
             }
@@ -82,10 +82,12 @@ impl Day for D5 {
     fn solve_part2(&self, input: &str) -> Option<String> {
         let (seeds, maps) = parse(input);
 
-        let mut seed_ranges: Vec<(i64, i64)> = seeds
-            .chunks(2)
-            .map(|c| (c[0], c[0] + c[1]))
-            .collect();
+        let mut seed_ranges: Vec<(i64, i64)> = Vec::new();
+        let mut i = 0;
+        while i < seeds.len() {
+            seed_ranges.push((seeds[i], seeds[i] + seeds[i + 1]));
+            i += 2;
+        }
 
         for (_f, _t, ranges) in maps.iter() {
             let mut new_seed_ranges: Vec<(i64, i64)> = Vec::new();

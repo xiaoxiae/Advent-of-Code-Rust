@@ -48,7 +48,10 @@ fn compute(
     match record[0] {
         b'.' => {
             // record.lstrip(".")
-            let i = record.iter().take_while(|&&c| c == b'.').count();
+            let mut i = 0;
+            while i < record.len() && record[i] == b'.' {
+                i += 1;
+            }
             count_ways(&record[i..], groups, cache)
         }
         b'#' => {
@@ -89,7 +92,10 @@ impl D12 {
 
             let (rec, grp): (String, Vec<usize>) = if unfold {
                 let r = vec![records; 5].join("?");
-                let g = groups.repeat(5);
+                let mut g = Vec::new();
+                for _ in 0..5 {
+                    g.extend_from_slice(&groups);
+                }
                 (r, g)
             } else {
                 (records.to_string(), groups)

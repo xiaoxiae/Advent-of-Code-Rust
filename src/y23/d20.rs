@@ -146,11 +146,14 @@ impl Day for D20 {
                     None => continue,
                 };
 
-                for item in received {
-                    match item.2 {
+                for (_, _, v) in &received {
+                    match v {
                         Signal::Low => low_count += 1,
                         Signal::High => high_count += 1,
                     }
+                }
+
+                for item in received {
                     queue.push_back(item);
                 }
             }

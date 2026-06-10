@@ -108,7 +108,7 @@ impl Day for D21 {
         Some(
             canonical
                 .iter()
-                .map(|(a, _)| a.as_str())
+                .map(|(a, _)| a.clone())
                 .collect::<Vec<_>>()
                 .join(","),
         )

@@ -27,7 +27,10 @@ fn parse(input: &str) -> FxHashMap<String, Resource> {
         let r = parts.next().unwrap();
 
         let (chemical, quantity) = parse_value(r);
-        let requires = l.split(", ").map(parse_value).collect();
+        let mut requires = Vec::new();
+        for value in l.split(", ") {
+            requires.push(parse_value(value));
+        }
         resources.insert(chemical, Resource { quantity, requires });
     }
 

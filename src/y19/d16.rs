@@ -87,7 +87,10 @@ impl Day for D16 {
         let base = parse(input);
 
         // input_list = base * 10000
-        let input_list = base.repeat(10000);
+        let mut input_list = Vec::with_capacity(base.len() * 10000);
+        for _ in 0..10000 {
+            input_list.extend_from_slice(&base);
+        }
 
         // pos = int("".join(input_list[:7]))
         let pos: usize = input_list[..7]

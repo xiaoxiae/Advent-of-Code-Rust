@@ -6,7 +6,9 @@ use crate::util::Day;
 pub struct D9;
 
 fn get_diffs(numbers: &[i64]) -> Vec<i64> {
-    numbers.windows(2).map(|w| w[1] - w[0]).collect()
+    (0..numbers.len() - 1)
+        .map(|i| numbers[i + 1] - numbers[i])
+        .collect()
 }
 
 fn build_pyramid(numbers: Vec<i64>) -> Vec<Vec<i64>> {
@@ -42,11 +44,12 @@ impl Day for D9 {
             let mut pyramid = build_pyramid(numbers);
 
             for i in (0..pyramid.len() - 1).rev() {
-                let add = pyramid[i].last().unwrap() + pyramid[i + 1].last().unwrap();
+                let add = pyramid[i][pyramid[i].len() - 1] + pyramid[i + 1][pyramid[i + 1].len() - 1];
                 pyramid[i].push(add);
             }
 
-            total += *pyramid[0].last().unwrap();
+            let row0 = &pyramid[0];
+            total += row0[row0.len() - 1];
         }
 
         Some(total.to_string())

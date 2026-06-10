@@ -94,8 +94,17 @@ impl Day for D18 {
             world = step(&world);
         }
 
-        let trees = world.iter().flatten().filter(|&&cell| cell == 1).count() as u64;
-        let lumberjacks = world.iter().flatten().filter(|&&cell| cell == 2).count() as u64;
+        let mut trees = 0u64;
+        let mut lumberjacks = 0u64;
+        for line in &world {
+            for &cell in line {
+                if cell == 1 {
+                    trees += 1;
+                } else if cell == 2 {
+                    lumberjacks += 1;
+                }
+            }
+        }
 
         Some((trees * lumberjacks).to_string())
     }

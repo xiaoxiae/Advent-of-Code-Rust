@@ -50,9 +50,13 @@ fn get_intersections(area: &FxHashMap<(i64, i64), char>) -> i64 {
     for (&point, &ch) in area.iter() {
         if ch == '#' {
             let dirs = [(0, 1), (1, 0), (-1, 0), (0, -1)];
-            let all = dirs
-                .iter()
-                .all(|&(dx, dy)| get(area, (point.0 + dx, point.1 + dy)) == '#');
+            let mut all = true;
+            for (dx, dy) in dirs {
+                if get(area, (point.0 + dx, point.1 + dy)) != '#' {
+                    all = false;
+                    break;
+                }
+            }
             if all {
                 total += point.0 * point.1;
             }

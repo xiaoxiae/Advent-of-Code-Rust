@@ -102,11 +102,13 @@ impl Day for D13 {
         let mut total = 0;
         for (i, pair) in input.split("\n\n").enumerate() {
             let mut lines = pair.lines().filter(|l| !l.trim().is_empty());
-            let Some(a_line) = lines.next() else {
-                continue;
+            let a_line = match lines.next() {
+                Some(l) => l,
+                None => continue,
             };
-            let Some(b_line) = lines.next() else {
-                continue;
+            let b_line = match lines.next() {
+                Some(l) => l,
+                None => continue,
             };
             let a = parse(a_line.trim());
             let b = parse(b_line.trim());
@@ -126,11 +128,13 @@ impl Day for D13 {
 
         for block in &blocks {
             let mut lines = block.lines().filter(|l| !l.trim().is_empty());
-            let Some(a_line) = lines.next() else {
-                continue;
+            let a_line = match lines.next() {
+                Some(l) => l,
+                None => continue,
             };
-            let Some(b_line) = lines.next() else {
-                continue;
+            let b_line = match lines.next() {
+                Some(l) => l,
+                None => continue,
             };
             packets.push(parse(a_line.trim()));
             packets.push(parse(b_line.trim()));

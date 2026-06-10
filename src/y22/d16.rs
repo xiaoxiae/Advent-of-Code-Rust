@@ -171,7 +171,9 @@ impl Day for D16 {
             queue.push_back((26, "AA".to_string(), 0, 0));
 
             while let Some((remaining, current, opened, pressure)) = queue.pop_front() {
-                max_pressure = max_pressure.max(pressure);
+                if pressure > max_pressure {
+                    max_pressure = pressure;
+                }
 
                 for (tunnel, &distance) in &valve_paths[&current] {
                     let bit = 1u32 << index_of[tunnel];
@@ -203,7 +205,9 @@ impl Day for D16 {
             let other = full_mask & !mask;
             let a = *subset_score.get(&mask).unwrap_or(&0);
             let b = *subset_score.get(&other).unwrap_or(&0);
-            max_pressure = max_pressure.max(a + b);
+            if a + b > max_pressure {
+                max_pressure = a + b;
+            }
         }
 
         Some(max_pressure.to_string())

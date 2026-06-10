@@ -17,7 +17,12 @@ impl Day for D1 {
     fn solve_part1(&self, input: &str) -> Option<String> {
         let nums = parse(input);
 
-        let total = nums.windows(2).filter(|w| w[0] < w[1]).count();
+        let mut total = 0;
+        for i in 0..nums.len() - 1 {
+            if nums[i] < nums[i + 1] {
+                total += 1;
+            }
+        }
 
         Some(total.to_string())
     }
@@ -25,14 +30,15 @@ impl Day for D1 {
     fn solve_part2(&self, input: &str) -> Option<String> {
         let nums = parse(input);
 
-        let total = nums
-            .windows(4)
-            .filter(|w| {
-                let a: i64 = w[0..3].iter().sum();
-                let b: i64 = w[1..4].iter().sum();
-                a < b
-            })
-            .count();
+        let mut total = 0;
+        let n = 3;
+        for i in 0..nums.len() - n {
+            let a: i64 = nums[i..i + n].iter().sum();
+            let b: i64 = nums[i + 1..i + n + 1].iter().sum();
+            if a < b {
+                total += 1;
+            }
+        }
 
         Some(total.to_string())
     }

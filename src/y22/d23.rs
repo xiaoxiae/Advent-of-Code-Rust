@@ -21,6 +21,7 @@ fn parse(input: &str) -> FxHashSet<(i64, i64)> {
 }
 
 fn adjacent_elves(elves: &FxHashSet<(i64, i64)>, x: i64, y: i64) -> usize {
+    let mut total = 0;
     let dirs = [
         (0, -1),
         (0, 1),
@@ -31,9 +32,12 @@ fn adjacent_elves(elves: &FxHashSet<(i64, i64)>, x: i64, y: i64) -> usize {
         (-1, 1),
         (-1, -1),
     ];
-    dirs.iter()
-        .filter(|(dx, dy)| elves.contains(&(x + dx, y + dy)))
-        .count()
+    for (dx, dy) in dirs {
+        if elves.contains(&(x + dx, y + dy)) {
+            total += 1;
+        }
+    }
+    total
 }
 
 fn get_proposition(
@@ -45,11 +49,15 @@ fn get_proposition(
     for i in 0..PROPOSITION_DIRECTIONS.len() {
         let (dx, dy) = PROPOSITION_DIRECTIONS[(i + proposition_index) % PROPOSITION_DIRECTIONS.len()];
 
-        let blocked = (-1..2).any(|j| {
+        let mut blocked = false;
+        for j in -1..2 {
             let nx = x + if dx == 0 { j } else { dx };
             let ny = y + if dy == 0 { j } else { dy };
-            elves.contains(&(nx, ny))
-        });
+            if elves.contains(&(nx, ny)) {
+                blocked = true;
+                break;
+            }
+        }
         if !blocked {
             return (x + dx, y + dy);
         }

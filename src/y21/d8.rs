@@ -26,10 +26,11 @@ impl Day for D8 {
                 continue;
             }
             let (_pre, post) = line.split_once(" | ").unwrap();
-            total += post
-                .split_whitespace()
-                .filter(|part| matches!(part.len(), 2 | 4 | 3 | 7))
-                .count();
+            for part in post.split_whitespace() {
+                if matches!(part.len(), 2 | 4 | 3 | 7) {
+                    total += 1;
+                }
+            }
         }
 
         Some(total.to_string())

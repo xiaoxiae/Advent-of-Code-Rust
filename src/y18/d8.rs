@@ -28,8 +28,10 @@ fn sum_tree_metadata(data: &[i64], pos: usize) -> (i64, usize) {
         p = next;
     }
 
-    total += data[p..p + n_metadata as usize].iter().sum::<i64>();
-    p += n_metadata as usize;
+    for _ in 0..n_metadata {
+        total += data[p];
+        p += 1;
+    }
 
     (total, p)
 }
@@ -50,16 +52,19 @@ fn find_root_value(data: &[i64], pos: usize) -> (i64, usize) {
     let metadata = &data[p..p + n_metadata as usize];
     p += n_metadata as usize;
 
-    let total = if children.is_empty() {
-        metadata.iter().sum()
+    let mut total = 0;
+    if children.is_empty() {
+        for &m in metadata {
+            total += m;
+        }
     } else {
-        metadata
-            .iter()
+        for &index in metadata {
             // -1 because indexes start at 1 in the problem
-            .filter(|&&index| index >= 1 && (index - 1) < children.len() as i64)
-            .map(|&index| children[(index - 1) as usize])
-            .sum()
-    };
+            if index >= 1 && (index - 1) < children.len() as i64 {
+                total += children[(index - 1) as usize];
+            }
+        }
+    }
 
     (total, p)
 }

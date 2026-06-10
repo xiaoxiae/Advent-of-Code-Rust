@@ -60,10 +60,12 @@ impl Day for D21 {
             }
         }
 
-        let total = explored
-            .values()
-            .filter(|&&v| (v % 2) == (total_steps % 2))
-            .count();
+        let mut total: i64 = 0;
+        for &v in explored.values() {
+            if (v % 2) == (total_steps % 2) {
+                total += 1;
+            }
+        }
 
         Some(total.to_string())
     }

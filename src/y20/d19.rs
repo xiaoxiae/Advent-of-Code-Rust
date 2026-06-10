@@ -92,10 +92,13 @@ fn matches_rule_all<'a>(
             for option in options {
                 let mut s: Vec<&'a str> = vec![string];
                 for &subrule in option {
-                    s = s
-                        .iter()
-                        .flat_map(|st| matches_rule_all(rules, st, subrule))
-                        .collect();
+                    let mut new_s: Vec<&'a str> = Vec::new();
+                    for st in &s {
+                        for r in matches_rule_all(rules, st, subrule) {
+                            new_s.push(r);
+                        }
+                    }
+                    s = new_s;
                 }
                 s_total.extend(s);
             }

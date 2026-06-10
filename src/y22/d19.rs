@@ -16,7 +16,12 @@ type Robots = [i64; 4];
 type Blueprint = [[i64; 4]; 4];
 
 fn can_build_robot(ores: &Ores, cost: &[i64; 4]) -> bool {
-    ores.iter().zip(cost).all(|(o, c)| o >= c)
+    for i in 0..4 {
+        if ores[i] < cost[i] {
+            return false;
+        }
+    }
+    true
 }
 
 /// Return the next states, given the current ores and robots.
@@ -101,7 +106,9 @@ fn search(blueprint: &Blueprint, time: i64) -> i64 {
     let mut max_geodes = 0i64;
 
     while let Some(Reverse((_s, remaining, (ores, robots)))) = queue.pop() {
-        max_geodes = max_geodes.max(ores[3]);
+        if ores[3] > max_geodes {
+            max_geodes = ores[3];
+        }
 
         if remaining == 0 {
             continue;

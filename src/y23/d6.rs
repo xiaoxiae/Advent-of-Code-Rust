@@ -20,11 +20,16 @@ impl Day for D6 {
             .map(|x| x.parse().unwrap())
             .collect();
 
-        let product: i64 = times
-            .iter()
-            .zip(distances.iter())
-            .map(|(&time, &distance)| (0..time).filter(|i| i * (time - i) > distance).count() as i64)
-            .product();
+        let mut product: i64 = 1;
+        for (&time, &distance) in times.iter().zip(distances.iter()) {
+            let mut total: i64 = 0;
+            for i in 0..time {
+                if i * (time - i) > distance {
+                    total += 1;
+                }
+            }
+            product *= total;
+        }
 
         Some(product.to_string())
     }

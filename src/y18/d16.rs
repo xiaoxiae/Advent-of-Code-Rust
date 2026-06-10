@@ -59,7 +59,7 @@ impl Day for D16 {
 
         let mut i = 0usize;
         let mut total = 0i64;
-        while !data[i].is_empty() {
+        while data[i] != "" {
             let before = find_ints(data[i]);
             let after = find_ints(data[i + 2]);
             let instruction: Vec<i64> = data[i + 1]
@@ -98,7 +98,7 @@ impl Day for D16 {
             std::collections::HashMap::new();
 
         let mut i = 0usize;
-        while !data[i].is_empty() {
+        while data[i] != "" {
             let before = find_ints(data[i]);
             let after = find_ints(data[i + 2]);
             let instruction: Vec<i64> = data[i + 1]

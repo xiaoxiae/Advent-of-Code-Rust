@@ -22,11 +22,13 @@ impl Day for D15 {
         while numbers.len() < 2020 {
             let last = *numbers.last().unwrap();
             let slice_len = numbers.len() - 1; // length of numbers[:-1]
-            // default return value len(numbers[:-1])
-            let rfind = numbers[..slice_len]
-                .iter()
-                .rposition(|&x| x == last)
-                .unwrap_or(slice_len);
+            let mut rfind = slice_len; // default return value len(numbers[:-1])
+            for i in (0..slice_len).rev() {
+                if numbers[i] == last {
+                    rfind = i as usize;
+                    break;
+                }
+            }
             // append len(numbers) - 1 - rfind, where len(numbers) is current length (slice_len+1)
             let next = (numbers.len() as i64) - 1 - (rfind as i64);
             numbers.push(next);

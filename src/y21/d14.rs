@@ -20,8 +20,8 @@ fn solve(input: &str, steps: usize) -> i64 {
     let tb = template.as_bytes();
 
     let mut rule_counts: FxHashMap<(u8, u8), i64> = FxHashMap::default();
-    for w in tb.windows(2) {
-        *rule_counts.entry((w[0], w[1])).or_insert(0) += 1;
+    for i in 0..tb.len().saturating_sub(1) {
+        *rule_counts.entry((tb[i], tb[i + 1])).or_insert(0) += 1;
     }
 
     for _ in 0..steps {

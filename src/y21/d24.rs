@@ -28,14 +28,15 @@ fn parse_abcs(input: &str) -> Vec<(i64, i64, i64)> {
 
     // Blocks of 18 instructions, one per input digit.
     let block = 18;
-    for chunk in lines.chunks_exact(block) {
-        let coeff = |line: &str| line.split_whitespace().nth(2).unwrap().parse().unwrap();
+    let n = lines.len() / block;
+    for i in 0..n {
+        let base = i * block;
         // div z {a}  -> line offset 4
-        let a: i64 = coeff(chunk[4]);
+        let a: i64 = lines[base + 4].split_whitespace().nth(2).unwrap().parse().unwrap();
         // add x {b}  -> line offset 5
-        let b: i64 = coeff(chunk[5]);
+        let b: i64 = lines[base + 5].split_whitespace().nth(2).unwrap().parse().unwrap();
         // add y {c}  -> line offset 15
-        let c: i64 = coeff(chunk[15]);
+        let c: i64 = lines[base + 15].split_whitespace().nth(2).unwrap().parse().unwrap();
         abcs.push((a, b, c));
     }
 

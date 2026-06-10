@@ -47,7 +47,10 @@ fn can_move_to(amphipod: char, x: i32, y: i32, xn: i32, yn: i32, diagram: &Diagr
         // NOTE: the original Python calls is_correct_room(xn, yn+1, diagram), which
         // (due to a quirky call) always evaluates to False, so this reduces to the
         // emptiness check below.
-        return diagram[yn as usize][xn as usize] == '.';
+        if diagram[yn as usize][xn as usize] == '.' {
+            return true;
+        }
+        return false;
     }
 
     // can move to the hallway, only if it's not in it already
@@ -208,7 +211,9 @@ fn is_full(i: usize, rooms: &Rooms) -> bool {
 }
 
 fn is_passthrough(i: usize) -> bool {
-    matches!(i, 2 | 4 | 6 | 8)
+    [
+        false, false, true, false, true, false, true, false, true, false, false,
+    ][i]
 }
 
 fn is_room_idx(i: usize) -> bool {
@@ -299,7 +304,9 @@ fn return_next_states_p2(cost: i64, rooms: &Rooms) -> Vec<(i64, Rooms)> {
 
                 let lo = i.min(j);
                 let hi = i.max(j);
-                cost_delta += (hi - lo - 1) as i64 * move_cost(amphipod);
+                for _k in (lo + 1)..hi {
+                    cost_delta += move_cost(amphipod);
+                }
 
                 cost_delta += (START_END_COST[j] + empty_spaces(j, rooms)) * move_cost(amphipod);
 

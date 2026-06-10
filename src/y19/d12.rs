@@ -21,6 +21,16 @@ fn parse(input: &str) -> Vec<[i64; 3]> {
         .collect()
 }
 
+fn sign(c: i64) -> i64 {
+    if c > 0 {
+        1
+    } else if c < 0 {
+        -1
+    } else {
+        0
+    }
+}
+
 fn gcd(mut a: i64, mut b: i64) -> i64 {
     while b != 0 {
         let t = a % b;
@@ -42,7 +52,7 @@ impl Day for D12 {
             for j in 0..n {
                 for k in (j + 1)..n {
                     for d in 0..3 {
-                        let force = (pos[k][d] - pos[j][d]).signum();
+                        let force = sign(pos[k][d] - pos[j][d]);
                         vel[j][d] += force;
                         vel[k][d] -= force;
                     }
@@ -57,10 +67,11 @@ impl Day for D12 {
         }
 
         // energy = product over moons of sum(abs(vel))
-        let prod: i64 = vel
-            .iter()
-            .map(|moon| moon.iter().map(|v| v.abs()).sum::<i64>())
-            .product();
+        let mut prod: i64 = 1;
+        for i in 0..n {
+            let e: i64 = vel[i].iter().map(|v| v.abs()).sum();
+            prod *= e;
+        }
 
         Some(prod.to_string())
     }
@@ -92,7 +103,7 @@ impl Day for D12 {
             for a in 0..n {
                 for b in (a + 1)..n {
                     for d in 0..3 {
-                        let force = (pos[b][d] - pos[a][d]).signum();
+                        let force = sign(pos[b][d] - pos[a][d]);
                         vel[a][d] += force;
                         vel[b][d] -= force;
                     }
