@@ -1,5 +1,3 @@
-#![feature(portable_simd)]
-
 mod util;
 
 // Shared Intcode VM for AoC 2019 (used by y19 days 2,5,7,9,11,13,15,17,19,21).

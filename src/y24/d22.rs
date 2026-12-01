@@ -2,8 +2,6 @@ use crate::util::Day;
 use rayon::iter::ParallelIterator;
 use rayon::prelude::ParallelString;
 use rustc_hash::{FxBuildHasher, FxHashMap as HashMap};
-use std::simd::num::SimdUint;
-use std::simd::Simd;
 
 pub struct D22;
 
@@ -19,10 +17,10 @@ fn evolve(mut number: usize) -> usize {
     (number ^ (number * 2048)) % MOD
 }
 
-fn evolve_simd(numbers: &mut Simd<usize, SIMD_LANE_SIZE>) {
-    *numbers ^= (*numbers * Simd::splat(64)) % Simd::splat(MOD);
-    *numbers ^= (*numbers / Simd::splat(32)) % Simd::splat(MOD);
-    *numbers ^= (*numbers * Simd::splat(2048)) % Simd::splat(MOD);
+fn evolve_simd(numbers: &mut [usize; SIMD_LANE_SIZE]) {
+    for n in numbers.iter_mut() {
+        *n = evolve(*n);
+    }
 }
 
 impl Day for D22 {
@@ -33,19 +31,20 @@ impl Day for D22 {
             .map(|n| n.parse::<usize>().unwrap())
             .collect();
 
-        let mut simd_sum = Simd::<usize, SIMD_LANE_SIZE>::default();
+        let mut sum = 0;
 
         for chunk in numbers.chunks(SIMD_LANE_SIZE) {
-            let mut simd_numbers: Simd<usize, SIMD_LANE_SIZE> = Simd::load_or_default(chunk);
+            let mut simd_numbers = [0; SIMD_LANE_SIZE];
+            simd_numbers[..chunk.len()].copy_from_slice(chunk);
 
             for _ in 0..STEPS {
                 evolve_simd(&mut simd_numbers);
             }
 
-            simd_sum += simd_numbers;
+            sum += simd_numbers.iter().sum::<usize>();
         }
 
-        Option::from(simd_sum.reduce_sum().to_string())
+        Option::from(sum.to_string())
     }
 
     fn solve_part2(&self, input: &str) -> Option<String> {
