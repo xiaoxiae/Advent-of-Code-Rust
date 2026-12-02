@@ -3,6 +3,7 @@ use itertools::Itertools;
 use std::collections::{HashMap, HashSet};
 
 pub struct D23;
+crate::register!(D23);
 
 struct Robot {
     x: isize,

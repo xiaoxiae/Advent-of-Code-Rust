@@ -10,6 +10,7 @@ use rustc_hash::FxHashMap;
 use std::collections::VecDeque;
 
 pub struct D20;
+crate::register!(D20);
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Signal {

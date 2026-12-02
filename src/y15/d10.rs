@@ -2,6 +2,7 @@ use crate::util::Day;
 use itertools::Itertools;
 
 pub struct D10;
+crate::register!(D10);
 
 fn look_and_say(input: &Vec<(u8, u8)>) -> Vec<(u8, u8)> {
     let mut intermediate = Vec::new();

@@ -10,6 +10,7 @@ use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashMap};
 
 pub struct D19;
+crate::register!(D19);
 
 type Ores = [i64; 4];
 type Robots = [i64; 4];

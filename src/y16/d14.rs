@@ -3,6 +3,7 @@ use std::collections::{HashMap, HashSet, VecDeque};
 use itertools::Itertools;
 
 pub struct D14;
+crate::register!(D14);
 
 
 static WINDOW: usize = 1000;

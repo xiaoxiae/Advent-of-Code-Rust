@@ -15,6 +15,7 @@ const LETTERS: &str = " ##  ###   ##  ###  #### ####  ##  #  # ##### ### #  # # 
 #  # ###   ##  ###  #### #     ### #  # ##### ##  #  # #### #  # #  #  ##  #     # # #  # ###   #    ##    #  #  # #  #   #  #### |";
 
 pub struct D8;
+crate::register!(D8);
 
 #[derive(Debug)]
 enum Command {

@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashMap;
 
 pub struct D8;
+crate::register!(D8);
 
 fn parse(input: &str) -> (Vec<u8>, FxHashMap<String, (String, String)>) {
     let lines: Vec<&str> = input.lines().collect();

@@ -2,6 +2,7 @@ use crate::util::Day;
 use std::collections::{HashSet, VecDeque};
 
 pub struct D10;
+crate::register!(D10);
 
 fn walk_trail(map: &Vec<Vec<usize>>, x: usize, y: usize) -> usize {
     let mut queue = VecDeque::from([(x, y, 0)]);

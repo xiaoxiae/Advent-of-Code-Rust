@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashMap;
 
 pub struct D18;
+crate::register!(D18);
 
 const STEPS: [(isize, isize); 8] = [
     (1, 0),

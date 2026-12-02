@@ -9,6 +9,7 @@
 use crate::util::Day;
 
 pub struct D16;
+crate::register!(D16);
 
 /// Calculate the sum of a segment [s, e] using prefix sums.
 fn get_prefix_sum(s: i64, e: i64, prefixes: &[i64]) -> i64 {

@@ -5,6 +5,7 @@ use crate::util::Day;
 use std::collections::VecDeque;
 
 pub struct D12;
+crate::register!(D12);
 
 fn parse(input: &str) -> Vec<Vec<u8>> {
     input

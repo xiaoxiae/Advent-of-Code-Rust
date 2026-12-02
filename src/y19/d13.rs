@@ -10,6 +10,7 @@ use crate::util::Day;
 use crate::y19_intcode::{Intcode, Step};
 
 pub struct D13;
+crate::register!(D13);
 
 /// A tiny deterministic LCG used to mimic the original's `random.choice([0, 1, -1])`.
 /// The original is non-deterministic; this keeps the same control structure while

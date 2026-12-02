@@ -6,6 +6,7 @@ use std::collections::{BinaryHeap};
 use rustc_hash::{FxHashMap as HashMap};
 
 pub struct D4;
+crate::register!(D4);
 
 fn check_pattern(lines: &Vec<Vec<char>>, pattern: &str, x: i32, y: i32, dx: i32, dy: i32) -> bool {
     for (i, c) in pattern.chars().enumerate() {

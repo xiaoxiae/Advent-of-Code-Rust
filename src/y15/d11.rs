@@ -1,6 +1,7 @@
 use crate::util::Day;
 
 pub struct D11;
+crate::register!(D11);
 
 
 static FORBIDDEN: [u8; 3] = [b'i' - b'a', b'o' - b'a', b'l' - b'a'];

@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D2;
+crate::register!(D2);
 
 fn parse_color(possible: &[i64; 3], color: &str) -> i64 {
     match color {

@@ -4,6 +4,7 @@ use rayon::prelude::*;
 use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 
 pub struct D5;
+crate::register!(D5);
 
 fn get_graph(edges: &Vec<(i32, i32)>) -> HashMap<i32, HashSet<i32>> {
     let mut graph: HashMap<i32, HashSet<i32>> = HashMap::default();

@@ -1,6 +1,7 @@
 use crate::util::Day;
 
 pub struct D21;
+crate::register!(D21);
 
 fn parse_pattern(pattern: &str) -> usize {
     pattern

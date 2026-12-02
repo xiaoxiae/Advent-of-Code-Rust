@@ -9,6 +9,7 @@ use crate::util::Day;
 use rustc_hash::{FxHashMap, FxHashSet};
 
 pub struct D22;
+crate::register!(D22);
 
 const DELTAS: [(i64, i64); 4] = [(1, 0), (0, 1), (-1, 0), (0, -1)];
 const DELTAS_DIAGONAL: [(i64, i64); 4] = [(1, 1), (1, -1), (-1, -1), (-1, 1)];

@@ -4,6 +4,7 @@ use rayon::prelude::ParallelString;
 use rustc_hash::{FxBuildHasher, FxHashMap as HashMap};
 
 pub struct D22;
+crate::register!(D22);
 
 const MOD: usize = 16_777_216;
 const STEPS: usize = 2_000;

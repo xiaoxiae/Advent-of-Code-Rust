@@ -3,6 +3,7 @@ use regex::Regex;
 use std::collections::{HashMap, HashSet};
 
 pub struct D7;
+crate::register!(D7);
 
 
 // this function should be cached :(

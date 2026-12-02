@@ -3,6 +3,7 @@ use itertools::Itertools;
 use std::cmp::{max, min};
 
 pub struct D21;
+crate::register!(D21);
 
 #[derive(Debug)]
 struct Unit {

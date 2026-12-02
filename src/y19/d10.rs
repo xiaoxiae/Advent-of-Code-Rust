@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D10;
+crate::register!(D10);
 
 /// Greatest common divisor matching Python's `math.gcd` (non-negative result).
 fn gcd(a: i64, b: i64) -> i64 {

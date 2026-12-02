@@ -10,6 +10,7 @@ use std::collections::BinaryHeap;
 use rustc_hash::FxHashSet;
 
 pub struct D24;
+crate::register!(D24);
 
 const DELTAS: [(i64, i64); 5] = [(0, 1), (0, -1), (-1, 0), (1, 0), (0, 0)];
 const BLIZZARD_DIRECTIONS: [char; 4] = ['v', '^', '<', '>'];

@@ -3,6 +3,7 @@ use itertools::Itertools;
 use std::collections::HashMap;
 
 pub struct D1;
+crate::register!(D1);
 
 impl Day for D1 {
     fn solve_part1(&self, input: &str) -> Option<String> {

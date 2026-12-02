@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashSet;
 
 pub struct D11;
+crate::register!(D11);
 
 const NEIGHBOURS: [(i32, i32); 8] = [
     (0, 1),

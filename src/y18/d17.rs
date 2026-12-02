@@ -5,6 +5,7 @@ use crate::util::Day;
 use regex::Regex;
 
 pub struct D17;
+crate::register!(D17);
 
 /// Build the `world` grid exactly like the Python:
 /// `world[x][y]` where x spans [minX, maxX) and y spans [minY, maxY).

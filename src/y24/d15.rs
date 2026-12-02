@@ -145,6 +145,7 @@ fn solve(map: &mut Map, position: &mut Position, instructions: Instructions) -> 
 }
 
 pub struct D15;
+crate::register!(D15);
 
 impl Day for D15 {
     fn solve_part1(&self, input: &str) -> Option<String> {

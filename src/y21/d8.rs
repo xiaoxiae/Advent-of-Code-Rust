@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashMap;
 
 pub struct D8;
+crate::register!(D8);
 
 const DIGITS: [&str; 10] = [
     "abcefg", "cf", "acdeg", "acdfg", "bcdf", "abdfg", "abdefg", "acf", "abcdefg", "abcdfg",

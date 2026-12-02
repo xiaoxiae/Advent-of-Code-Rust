@@ -4,6 +4,7 @@ use regex::Regex;
 use std::collections::{HashMap, HashSet};
 
 pub struct D9;
+crate::register!(D9);
 
 fn get_path_sizes(input: &str) -> Vec<usize> {
     let re = Regex::new(r"(\w+) to (\w+) = (\d+)").unwrap();

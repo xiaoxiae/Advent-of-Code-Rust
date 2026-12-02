@@ -2,6 +2,7 @@ use crate::util::Day;
 use itertools::Itertools;
 
 pub struct D13;
+crate::register!(D13);
 
 impl Day for D13 {
     fn solve_part1(&self, input: &str) -> Option<String> {

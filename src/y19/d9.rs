@@ -5,6 +5,7 @@ use crate::util::Day;
 use crate::y19_intcode::Intcode;
 
 pub struct D9;
+crate::register!(D9);
 
 fn run_with_input(input: &str, value: i64) -> i64 {
     let mut c = Intcode::from_input(input);

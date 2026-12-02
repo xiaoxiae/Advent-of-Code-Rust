@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashMap;
 
 pub struct D7;
+crate::register!(D7);
 
 /// Replicates Python's `str.strip(chars)` semantics: removes any leading and
 /// trailing characters that are contained in `chars`.

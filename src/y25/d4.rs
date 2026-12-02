@@ -1,6 +1,7 @@
 use crate::util::Day;
 
 pub struct D4;
+crate::register!(D4);
 
 fn eat(src: &Vec<Vec<bool>>, dst: &mut Vec<Vec<bool>>, h: usize, w: usize) -> usize {
     let mut eaten = 0;

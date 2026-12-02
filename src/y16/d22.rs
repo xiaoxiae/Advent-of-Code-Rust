@@ -2,6 +2,7 @@ use std::cmp::Ordering;
 use crate::util::Day;
 
 pub struct D22;
+crate::register!(D22);
 
 use std::collections::{BinaryHeap, HashMap, HashSet, VecDeque};
 

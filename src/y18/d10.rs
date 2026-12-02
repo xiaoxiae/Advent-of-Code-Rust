@@ -5,6 +5,7 @@ use crate::util::Day;
 use regex::Regex;
 
 pub struct D10;
+crate::register!(D10);
 
 fn parse(input: &str) -> Vec<[i64; 4]> {
     let re = Regex::new(r"-*[0-9]+").unwrap();

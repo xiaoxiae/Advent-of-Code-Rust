@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D4;
+crate::register!(D4);
 
 /// Parses the input as `start,end`.
 fn parse_range(input: &str) -> (u32, u32) {

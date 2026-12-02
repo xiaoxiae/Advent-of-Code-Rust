@@ -118,6 +118,7 @@ fn get_cheats(distances: &DistanceMap, cheat_time: isize) -> HashMap<usize, usiz
 }
 
 pub struct D20;
+crate::register!(D20);
 
 impl Day for D20 {
     fn solve_part1(&self, input: &str) -> Option<String> {

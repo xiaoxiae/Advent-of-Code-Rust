@@ -7,6 +7,7 @@ use std::collections::BinaryHeap;
 use rustc_hash::FxHashSet;
 
 pub struct D15;
+crate::register!(D15);
 
 fn parse(input: &str) -> Vec<Vec<i64>> {
     input

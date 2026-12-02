@@ -3,6 +3,7 @@ use itertools;
 use itertools::Itertools;
 
 pub struct D2;
+crate::register!(D2);
 
 fn is_safe(report: &Vec<i32>) -> bool {
     let sign = (report[0] - report[1]).signum();

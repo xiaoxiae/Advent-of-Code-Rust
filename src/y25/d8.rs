@@ -5,6 +5,7 @@ use itertools::Itertools;
 use crate::util::Day;
 
 pub struct D8;
+crate::register!(D8);
 
 #[derive(Debug, Clone, Copy)]
 enum UFValue {

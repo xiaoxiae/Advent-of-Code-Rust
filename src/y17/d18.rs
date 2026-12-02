@@ -2,6 +2,7 @@ use crate::util::Day;
 use std::collections::VecDeque;
 
 pub struct D18;
+crate::register!(D18);
 
 #[derive(Debug, Copy, Clone)]
 enum Operand {

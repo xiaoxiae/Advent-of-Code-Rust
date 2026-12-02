@@ -1,6 +1,7 @@
 use crate::util::Day;
 
 pub struct D24;
+crate::register!(D24);
 
 fn has_balanced_sum(
     numbers: &Vec<usize>,

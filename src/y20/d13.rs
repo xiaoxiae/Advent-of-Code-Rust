@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D13;
+crate::register!(D13);
 
 fn lines(input: &str) -> Vec<&str> {
     input.trim_end_matches('\n').trim().lines().collect()

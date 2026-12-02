@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashMap;
 
 pub struct D14;
+crate::register!(D14);
 
 fn solve(input: &str, steps: usize) -> i64 {
     let input = input.trim();

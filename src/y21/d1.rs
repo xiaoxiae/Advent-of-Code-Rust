@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D1;
+crate::register!(D1);
 
 fn parse(input: &str) -> Vec<i64> {
     input

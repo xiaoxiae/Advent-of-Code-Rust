@@ -9,6 +9,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use dashmap::DashMap;
 
 pub struct D24;
+crate::register!(D24);
 
 #[derive(Debug, Clone)]
 enum CommandType {

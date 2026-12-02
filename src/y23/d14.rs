@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashMap;
 
 pub struct D14;
+crate::register!(D14);
 
 fn parse(input: &str) -> Vec<Vec<u8>> {
     input

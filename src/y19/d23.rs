@@ -4,6 +4,7 @@ use crate::util::Day;
 use crate::y19_intcode::Intcode;
 
 pub struct D23;
+crate::register!(D23);
 
 /// Boot 50 NICs, each fed its network address (0..50) as the first input.
 fn parse(input: &str) -> Vec<Intcode> {

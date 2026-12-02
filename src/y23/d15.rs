@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D15;
+crate::register!(D15);
 
 fn hash(string: &str) -> usize {
     let mut current_value: usize = 0;

@@ -3,6 +3,7 @@ use itertools::Itertools;
 use rustc_hash::FxHashSet as HashSet;
 
 pub struct D6;
+crate::register!(D6);
 
 impl Day for D6 {
     fn solve_part1(&self, input: &str) -> Option<String> {

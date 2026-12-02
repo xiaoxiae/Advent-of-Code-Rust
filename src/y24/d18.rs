@@ -85,6 +85,7 @@ fn solve(
 }
 
 pub struct D18;
+crate::register!(D18);
 
 impl Day for D18 {
     fn solve_part1(&self, input: &str) -> Option<String> {

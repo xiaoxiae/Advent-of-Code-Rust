@@ -1,6 +1,7 @@
 use crate::util::Day;
 
 pub struct D24;
+crate::register!(D24);
 
 fn get_strong(bridges: &Vec<(usize, usize)>, collected: usize, last_number: usize) -> usize {
     let mut best = 0;

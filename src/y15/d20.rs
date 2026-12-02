@@ -2,6 +2,7 @@ use crate::util::Day;
 use rayon::iter::*;
 
 pub struct D20;
+crate::register!(D20);
 
 fn gifts(mut number: usize, gifts: usize, reach: Option<usize>) -> usize {
     let original_number = number;

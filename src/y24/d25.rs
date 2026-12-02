@@ -1,6 +1,7 @@
 use crate::util::Day;
 
 pub struct D25;
+crate::register!(D25);
 
 fn parse(input: &str) -> (Vec<Vec<usize>>, Vec<Vec<usize>>) {
     let mut keys: Vec<_> = vec![];

@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D9;
+crate::register!(D9);
 
 fn get_diffs(numbers: &[i64]) -> Vec<i64> {
     (0..numbers.len() - 1)

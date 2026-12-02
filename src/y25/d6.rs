@@ -1,6 +1,7 @@
 use crate::util::Day;
 
 pub struct D6;
+crate::register!(D6);
 
 fn solve(problems: Vec<Vec<usize>>, symbols: Vec<char>) -> usize {
     let mut total = 0;

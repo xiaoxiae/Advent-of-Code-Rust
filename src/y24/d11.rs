@@ -2,6 +2,7 @@ use crate::util::Day;
 use rustc_hash::FxHashMap as HashMap;
 
 pub struct D11;
+crate::register!(D11);
 
 /// A wrapper for caching stone results.
 fn _count_stone(stone: i64, iterations: i64, cache: &mut HashMap<(i64, i64), i64>) -> i64 {

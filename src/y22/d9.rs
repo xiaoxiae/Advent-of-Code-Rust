@@ -2,6 +2,7 @@ use crate::util::Day;
 use std::collections::HashSet;
 
 pub struct D9;
+crate::register!(D9);
 
 fn distance(head: (i32, i32), tail: (i32, i32)) -> i32 {
     (head.0 - tail.0).abs().max((head.1 - tail.1).abs())

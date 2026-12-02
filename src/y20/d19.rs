@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashMap;
 
 pub struct D19;
+crate::register!(D19);
 
 enum Rule {
     Char(String),

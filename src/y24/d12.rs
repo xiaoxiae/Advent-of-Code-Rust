@@ -3,6 +3,7 @@ use rustc_hash::FxHashSet as HashSet;
 use std::collections::VecDeque;
 
 pub struct D12;
+crate::register!(D12);
 
 /// Return the indexes of the positions of the region at (x, y)
 fn get_region(map: &Vec<Vec<char>>, x: usize, y: usize) -> HashSet<(usize, usize)> {

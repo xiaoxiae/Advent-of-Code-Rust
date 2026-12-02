@@ -3,6 +3,7 @@ use crate::y17::d23::Instruction::*;
 use crate::y17::d23::Operand::*;
 
 pub struct D23;
+crate::register!(D23);
 
 #[derive(Debug, Copy, Clone)]
 enum Operand {

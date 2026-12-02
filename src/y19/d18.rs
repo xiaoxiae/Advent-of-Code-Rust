@@ -9,6 +9,7 @@ use rustc_hash::FxHashSet;
 use crate::util::Day;
 
 pub struct D18;
+crate::register!(D18);
 
 fn parse(input: &str) -> (Vec<Vec<char>>, (i32, i32), usize) {
     let mut area: Vec<Vec<char>> = Vec::new();

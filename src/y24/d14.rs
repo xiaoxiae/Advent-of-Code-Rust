@@ -69,6 +69,7 @@ fn bot_position_variance(bots: &Vec<Bot>) -> i64 {
 }
 
 pub struct D14;
+crate::register!(D14);
 
 impl Day for D14 {
     fn solve_part1(&self, input: &str) -> Option<String> {

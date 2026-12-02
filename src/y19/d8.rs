@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D8;
+crate::register!(D8);
 
 const W: usize = 25;
 const H: usize = 6;

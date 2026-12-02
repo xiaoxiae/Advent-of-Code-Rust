@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D11;
+crate::register!(D11);
 
 const DIRS: [(isize, isize); 8] = [
     (1, 0),

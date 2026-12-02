@@ -6,6 +6,7 @@ use crate::y19_intcode::{Intcode, Step};
 use rustc_hash::FxHashMap;
 
 pub struct D11;
+crate::register!(D11);
 
 /// Run the painting robot. `start_color` is the color of the initial panel (0, 0).
 /// Returns the map of painted panels keyed by (x, y).

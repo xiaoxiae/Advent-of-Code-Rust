@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashMap;
 
 pub struct D14;
+crate::register!(D14);
 
 fn parse(a: &str) -> (i64, i64) {
     let mut it = a.split(',').map(|x| x.trim().parse::<i64>().unwrap());

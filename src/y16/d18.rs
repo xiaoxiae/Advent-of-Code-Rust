@@ -2,6 +2,7 @@ use crate::util::Day;
 use std::mem::swap;
 
 pub struct D18;
+crate::register!(D18);
 
 
 fn solve(input: &str, iterations: usize) -> usize {

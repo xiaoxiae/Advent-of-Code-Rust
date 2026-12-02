@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D4;
+crate::register!(D4);
 
 type Board = Vec<Vec<Option<i64>>>;
 

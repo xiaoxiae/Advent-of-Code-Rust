@@ -5,6 +5,7 @@ use crate::util::Day;
 use crate::y19_intcode::{Intcode, Step};
 
 pub struct D19;
+crate::register!(D19);
 
 /// Run a fresh copy of the program with the two coordinate inputs and return
 /// its single output value (0 or 1).

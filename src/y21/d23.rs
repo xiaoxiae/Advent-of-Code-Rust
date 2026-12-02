@@ -10,6 +10,7 @@ use std::collections::{BinaryHeap, HashMap};
 use crate::util::Day;
 
 pub struct D23;
+crate::register!(D23);
 
 // ----------------------------------------------------------------------------
 // Part 1: grid-based Dijkstra

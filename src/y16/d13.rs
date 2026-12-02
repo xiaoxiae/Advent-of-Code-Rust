@@ -3,6 +3,7 @@ use std::cmp::Ordering;
 use std::collections::{BinaryHeap, HashSet};
 
 pub struct D13;
+crate::register!(D13);
 
 fn is_wall(x: usize, y: usize, favorite_number: usize) -> bool {
     let a = x * x + 3 * x + 2 * x * y + y + y * y + favorite_number;

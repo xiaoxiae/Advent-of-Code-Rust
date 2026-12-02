@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D16;
+crate::register!(D16);
 
 /// Parse the input into (rules, my_ticket, tickets).
 /// `rules` preserves insertion order (name, list of (lo, hi) ranges).

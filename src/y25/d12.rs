@@ -1,6 +1,7 @@
 use crate::util::Day;
 
 pub struct D12;
+crate::register!(D12);
 
 type Shape = (Vec<Vec<bool>>, usize);
 type Tree = (usize, usize, Vec<usize>);

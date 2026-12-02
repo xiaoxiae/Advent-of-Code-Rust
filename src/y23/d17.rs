@@ -7,6 +7,7 @@ use std::cmp::Reverse;
 use std::collections::BinaryHeap;
 
 pub struct D17;
+crate::register!(D17);
 
 fn parse(input: &str) -> Vec<Vec<i64>> {
     input

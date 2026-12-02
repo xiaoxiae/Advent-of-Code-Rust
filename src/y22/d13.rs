@@ -5,6 +5,7 @@ use crate::util::Day;
 use std::cmp::Ordering;
 
 pub struct D13;
+crate::register!(D13);
 
 #[derive(Clone, PartialEq, Eq)]
 enum Packet {

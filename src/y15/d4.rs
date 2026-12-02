@@ -3,6 +3,7 @@ use md5;
 use rayon::iter::{IntoParallelIterator, ParallelIterator};
 
 pub struct D4;
+crate::register!(D4);
 
 static CONST_SIZE: usize = 3_usize.pow(13);
 

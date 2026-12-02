@@ -2,6 +2,7 @@ use crate::util::Day;
 use rustc_hash::FxHashSet as HashSet;
 
 pub struct D25;
+crate::register!(D25);
 
 fn parse(
     input: &str,

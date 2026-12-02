@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashMap;
 
 pub struct D12;
+crate::register!(D12);
 
 fn count_ways(
     record: &[u8],

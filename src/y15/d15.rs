@@ -2,6 +2,7 @@ use crate::util::Day;
 use regex::Regex;
 
 pub struct D15;
+crate::register!(D15);
 
 static TEASPOONS: usize = 100;
 static REQUIRED_CALORIES: usize = 500;

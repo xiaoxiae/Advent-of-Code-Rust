@@ -10,6 +10,7 @@ static OOPSIE_DOOPSIE_FUCKY_WUCKY: usize = 10000000000000;
 static MAX_STEPS: usize = 100;
 
 pub struct D13;
+crate::register!(D13);
 
 #[derive(Debug)]
 struct Contraption {

@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashSet;
 
 pub struct D12;
+crate::register!(D12);
 
 /// Parse the puzzle input into the (extended) initial state and the rule set.
 fn parse(input: &str) -> (Vec<bool>, FxHashSet<[bool; 5]>) {

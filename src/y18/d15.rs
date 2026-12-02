@@ -3,6 +3,7 @@ use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 use std::collections::VecDeque;
 
 pub struct D15;
+crate::register!(D15);
 
 #[derive(Debug, Copy, Clone)]
 enum Tile {

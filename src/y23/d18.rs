@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashSet;
 
 pub struct D18;
+crate::register!(D18);
 
 fn delta(dir: &str) -> (i64, i64) {
     match dir {

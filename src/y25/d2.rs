@@ -2,6 +2,7 @@ use crate::util::Day;
 use rustc_hash::FxHashSet;
 
 pub struct D2;
+crate::register!(D2);
 
 fn digit_count(n: usize) -> usize {
     (n.ilog10() + 1) as usize

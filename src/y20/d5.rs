@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D5;
+crate::register!(D5);
 
 fn seat_id(line: &str) -> i64 {
     let chars: Vec<char> = line.chars().collect();

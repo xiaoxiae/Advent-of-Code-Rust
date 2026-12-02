@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::{FxHashMap, FxHashSet};
 
 pub struct D17;
+crate::register!(D17);
 
 // shapes in relative coordinates
 // (such that (0, 0) is two units from left wall) and three up from the highest rock

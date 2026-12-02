@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::{FxHashMap, FxHashSet};
 
 pub struct D12;
+crate::register!(D12);
 
 fn is_small(x: &str) -> bool {
     x == x.to_lowercase()

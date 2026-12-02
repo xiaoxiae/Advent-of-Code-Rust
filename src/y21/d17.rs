@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D17;
+crate::register!(D17);
 
 fn parse(input: &str) -> (i64, i64, i64, i64) {
     let line = input.lines().next().unwrap().trim();

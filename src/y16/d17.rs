@@ -2,6 +2,7 @@ use crate::util::Day;
 use std::collections::{HashMap, VecDeque};
 
 pub struct D17;
+crate::register!(D17);
 
 static ROOM_SIZE: usize = 4;
 

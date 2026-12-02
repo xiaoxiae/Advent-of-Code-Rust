@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D20;
+crate::register!(D20);
 
 type Image = Vec<String>;
 

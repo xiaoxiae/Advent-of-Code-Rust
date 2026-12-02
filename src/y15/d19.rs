@@ -3,6 +3,7 @@ use std::collections::{HashMap, HashSet};
 use itertools::Itertools;
 
 pub struct D19;
+crate::register!(D19);
 
 fn neighbours(molecule: &String, replacements: &Vec<(String, String)>) -> Vec<String> {
     let mut molecules = HashSet::new();

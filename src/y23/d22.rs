@@ -1,6 +1,7 @@
 use crate::util::Day;
 
 pub struct D22;
+crate::register!(D22);
 
 #[derive(Debug, Clone, Copy)]
 struct Brick {

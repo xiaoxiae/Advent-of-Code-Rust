@@ -3,6 +3,7 @@ use regex::Regex;
 use std::collections::HashMap;
 
 pub struct D4;
+crate::register!(D4);
 
 impl Day for D4 {
     fn solve_part1(&self, input: &str) -> Option<String> {

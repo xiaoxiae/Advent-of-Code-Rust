@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::{FxHashMap, FxHashSet};
 
 pub struct D23;
+crate::register!(D23);
 
 const PROPOSITION_DIRECTIONS: [(i64, i64); 4] = [(0, -1), (0, 1), (-1, 0), (1, 0)];
 

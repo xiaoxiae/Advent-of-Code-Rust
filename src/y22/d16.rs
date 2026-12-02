@@ -9,6 +9,7 @@ use rustc_hash::{FxHashMap, FxHashSet};
 use std::collections::VecDeque;
 
 pub struct D16;
+crate::register!(D16);
 
 /// Parse the input into a map: valve name -> (flow, neighbours).
 fn parse(input: &str) -> FxHashMap<String, (i64, Vec<String>)> {

@@ -5,6 +5,7 @@ use crate::util::Day;
 use crate::y19_intcode::{Intcode, Step};
 
 pub struct D25;
+crate::register!(D25);
 
 fn parse(input: &str) -> Intcode {
     Intcode::from_input(input)

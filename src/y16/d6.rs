@@ -1,6 +1,7 @@
 use crate::util::Day;
 
 pub struct D6;
+crate::register!(D6);
 
 fn solve(input: &str, find_function: fn(&Vec<usize>) -> usize) -> String {
     let columns = input.lines().next().unwrap().len();

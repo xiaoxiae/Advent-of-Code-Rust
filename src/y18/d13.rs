@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D13;
+crate::register!(D13);
 
 // possible cart moves, indexed by direction: 0=>, 1=v, 2=<, 3=^
 const STEPS: [(i64, i64); 4] = [(1, 0), (0, 1), (-1, 0), (0, -1)];

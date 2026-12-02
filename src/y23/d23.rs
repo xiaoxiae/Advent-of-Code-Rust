@@ -5,6 +5,7 @@ use rustc_hash::FxHashMap as HashMap;
 use crate::util::Day;
 
 pub struct D23;
+crate::register!(D23);
 
 type Point = (usize, usize);
 

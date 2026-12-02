@@ -6,6 +6,7 @@ use std::collections::VecDeque;
 use rustc_hash::FxHashSet;
 
 pub struct D22;
+crate::register!(D22);
 
 fn parse(input: &str) -> Vec<VecDeque<i64>> {
     input

@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashMap;
 
 pub struct D14;
+crate::register!(D14);
 
 impl Day for D14 {
     fn solve_part1(&self, input: &str) -> Option<String> {

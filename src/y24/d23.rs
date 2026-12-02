@@ -3,6 +3,7 @@ use itertools::Itertools;
 use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 
 pub struct D23;
+crate::register!(D23);
 
 fn get_largest_clique(
     clique: Vec<u16>,

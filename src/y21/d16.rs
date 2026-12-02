@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D16;
+crate::register!(D16);
 
 fn hex_to_bits(packet: &str) -> Vec<u8> {
     let mut bits = Vec::with_capacity(packet.len() * 4);

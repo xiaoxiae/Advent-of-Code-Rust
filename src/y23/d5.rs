@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D5;
+crate::register!(D5);
 
 /// Parse the input into:
 /// - the list of seed numbers (first part)

@@ -4,6 +4,7 @@ use std::collections::{BinaryHeap};
 use rustc_hash::{FxHashMap as HashMap};
 
 pub struct D9;
+crate::register!(D9);
 
 fn build_memory(
     input: &str,

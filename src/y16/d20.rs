@@ -2,6 +2,7 @@ use crate::util::Day;
 use rangemap::RangeInclusiveSet;
 
 pub struct D20;
+crate::register!(D20);
 
 
 fn get_rangeset(input: &str) -> RangeInclusiveSet<u32, u32> {

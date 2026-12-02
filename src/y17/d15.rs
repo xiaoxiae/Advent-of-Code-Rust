@@ -1,6 +1,7 @@
 use crate::util::Day;
 
 pub struct D15;
+crate::register!(D15);
 
 // https://en.wikipedia.org/wiki/Lehmer_random_number_generator#Sample_C99_code
 fn lcg_parkmiller(state: &mut usize, multiplier: usize) {

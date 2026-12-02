@@ -7,6 +7,7 @@ use std::collections::BinaryHeap;
 const MAX_FLOOR: usize = 3;
 
 pub struct D11;
+crate::register!(D11);
 
 #[derive(Debug, Eq, PartialEq, Clone, Hash)]
 struct Configuration {

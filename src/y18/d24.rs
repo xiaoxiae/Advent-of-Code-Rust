@@ -3,6 +3,7 @@ use crate::util::Day;
 use regex::Regex;
 
 pub struct D24;
+crate::register!(D24);
 
 #[derive(Debug, PartialEq, Clone)]
 enum AttackType {

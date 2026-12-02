@@ -2,6 +2,7 @@ use crate::util::Day;
 use std::collections::VecDeque;
 
 pub struct D21;
+crate::register!(D21);
 
 #[derive(Debug, PartialEq)]
 enum Command {

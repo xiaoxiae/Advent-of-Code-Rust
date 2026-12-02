@@ -1,6 +1,7 @@
 use crate::util::Day;
 
 pub struct D17;
+crate::register!(D17);
 
 static LITERS: usize = 150;
 

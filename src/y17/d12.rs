@@ -2,6 +2,7 @@ use crate::util::Day;
 use std::collections::{HashMap, HashSet, VecDeque};
 
 pub struct D12;
+crate::register!(D12);
 
 fn parse(input: &str) -> HashMap<usize, Vec<usize>> {
     let mut graph = HashMap::new();

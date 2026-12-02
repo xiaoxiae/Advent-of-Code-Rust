@@ -3,6 +3,7 @@ use itertools::Itertools;
 use std::collections::{HashMap, VecDeque};
 
 pub struct D16;
+crate::register!(D16);
 
 impl Day for D16 {
     fn solve_part1(&self, input: &str) -> Option<String> {

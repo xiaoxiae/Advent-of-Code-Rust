@@ -1,6 +1,7 @@
 use crate::util::Day;
 
 pub struct D16;
+crate::register!(D16);
 
 fn get_dragon_curve(initial: &Vec<bool>, disk_size: usize) -> Vec<bool> {
     let mut initial = initial.clone();

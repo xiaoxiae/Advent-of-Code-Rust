@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashSet;
 
 pub struct D1;
+crate::register!(D1);
 
 fn parse(input: &str) -> Vec<i64> {
     input

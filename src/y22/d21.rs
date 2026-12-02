@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashMap;
 
 pub struct D21;
+crate::register!(D21);
 
 enum Op {
     Num(i64),

@@ -8,6 +8,7 @@ use std::u128;
 use crate::util::Day;
 
 pub struct D10;
+crate::register!(D10);
 
 type BoolState = usize;
 

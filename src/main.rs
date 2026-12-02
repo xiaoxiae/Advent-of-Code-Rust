@@ -3,119 +3,60 @@ mod util;
 // Shared Intcode VM for AoC 2019 (used by y19 days 2,5,7,9,11,13,15,17,19,21).
 mod y19_intcode;
 
-// Define a macro to declare days for multiple years.
-macro_rules! define_years {
-    ($($year:ident => { $($day_snake:ident => $day_pascal:ident),* }),*) => {
-        $(
-            mod $year {
-                $(
-                    pub mod $day_snake;
-                )*
-
-                $(
-                    pub use crate::$year::$day_snake::$day_pascal;
-                )*
-            }
-        )*
-
-        macro_rules! days_vector {
-            () => {
-                vec![
-                    $($(
-                        (Box::new($year::$day_pascal), stringify!($year), stringify!($day_snake)),
-                    )*)*
-                ]
-            }
-        }
-    };
+// Every .rs file in a year folder is a module; days add themselves via `crate::register!`.
+mod y15 {
+    automod::dir!(pub "src/y15");
 }
-
-define_years!(
-    y15 => {
-        d1 => D1, d2 => D2, d3 => D3, d4 => D4, d5 => D5,
-        d6 => D6, d7 => D7, d8 => D8, d9 => D9, d10 => D10,
-        d11 => D11, d12 => D12, d13 => D13, d14 => D14, d15 => D15,
-        d16 => D16, d17 => D17, d18 => D18, d19 => D19, d20 => D20,
-        d21 => D21, d22 => D22, d23 => D23, d24 => D24, d25 => D25
-    },
-    y16 => {
-        d1 => D1, d2 => D2, d3 => D3, d4 => D4, d5 => D5,
-        d6 => D6, d7 => D7, d8 => D8, d9 => D9, d10 => D10,
-        d11 => D11, d12 => D12, d13 => D13, d14 => D14, d15 => D15,
-        d16 => D16, d17 => D17, d18 => D18, d19 => D19, d20 => D20,
-        d21 => D21, d22 => D22, d23 => D23, d24 => D24, d25 => D25
-    },
-    y17 => {
-        d1 => D1, d2 => D2, d3 => D3, d4 => D4, d5 => D5,
-        d6 => D6, d7 => D7, d8 => D8, d9 => D9, d10 => D10,
-        d11 => D11, d12 => D12, d13 => D13, d14 => D14, d15 => D15,
-        d16 => D16, d17 => D17, d18 => D18, d19 => D19, d20 => D20,
-        d21 => D21, d22 => D22, d23 => D23, d24 => D24, d25 => D25
-    },
-    y18 => {
-        d1 => D1, d2 => D2, d3 => D3, d4 => D4, d5 => D5,
-        d6 => D6, d7 => D7, d8 => D8, d9 => D9, d10 => D10,
-        d11 => D11, d12 => D12, d13 => D13, d14 => D14, d15 => D15,
-        d16 => D16, d17 => D17, d18 => D18, d19 => D19, d20 => D20,
-        d21 => D21, d22 => D22, d23 => D23, d24 => D24, d25 => D25
-    },
-    y19 => {
-        d1 => D1, d2 => D2, d3 => D3, d4 => D4, d5 => D5,
-        d6 => D6, d7 => D7, d8 => D8, d9 => D9, d10 => D10,
-        d11 => D11, d12 => D12, d13 => D13, d14 => D14, d15 => D15,
-        d16 => D16, d17 => D17, d18 => D18, d19 => D19, d20 => D20,
-        d21 => D21, d22 => D22, d23 => D23, d24 => D24, d25 => D25
-    },
-    y20 => {
-        d1 => D1, d2 => D2, d3 => D3, d4 => D4, d5 => D5,
-        d6 => D6, d7 => D7, d8 => D8, d9 => D9, d10 => D10,
-        d11 => D11, d12 => D12, d13 => D13, d14 => D14, d15 => D15,
-        d16 => D16, d17 => D17, d18 => D18, d19 => D19, d20 => D20,
-        d21 => D21, d22 => D22, d23 => D23, d24 => D24, d25 => D25
-    },
-    y21 => {
-        d1 => D1, d2 => D2, d3 => D3, d4 => D4, d5 => D5,
-        d6 => D6, d7 => D7, d8 => D8, d9 => D9, d10 => D10,
-        d11 => D11, d12 => D12, d13 => D13, d14 => D14, d15 => D15,
-        d16 => D16, d17 => D17, d18 => D18, d19 => D19, d20 => D20,
-        d21 => D21, d22 => D22, d23 => D23, d24 => D24, d25 => D25
-    },
-    y22 => {
-        d1 => D1, d2 => D2, d3 => D3, d4 => D4, d5 => D5,
-        d6 => D6, d7 => D7, d8 => D8, d9 => D9, d10 => D10,
-        d11 => D11, d12 => D12, d13 => D13, d14 => D14, d15 => D15,
-        d16 => D16, d17 => D17, d18 => D18, d19 => D19, d20 => D20,
-        d21 => D21, d22 => D22, d23 => D23, d24 => D24, d25 => D25
-    },
-    y23 => {
-        d1 => D1, d2 => D2, d3 => D3, d4 => D4, d5 => D5,
-        d6 => D6, d7 => D7, d8 => D8, d9 => D9, d10 => D10,
-        d11 => D11, d12 => D12, d13 => D13, d14 => D14, d15 => D15,
-        d16 => D16, d17 => D17, d18 => D18, d19 => D19, d20 => D20,
-        d21 => D21, d22 => D22, d23 => D23
-    },
-    y24 => {
-        d1 => D1, d2 => D2, d3 => D3, d4 => D4, d5 => D5,
-        d6 => D6, d7 => D7, d8 => D8, d9 => D9, d10 => D10,
-        d11 => D11, d12 => D12, d13 => D13, d14 => D14, d15 => D15,
-        d16 => D16, d17 => D17, d18 => D18, d19 => D19, d20 => D20,
-        d21 => D21, d22 => D22, d23 => D23, d24 => D24, d25 => D25
-    },
-    y25 => {
-        d1 => D1, d2 => D2, d3 => D3, d4 => D4, d5 => D5,
-        d6 => D6, d7 => D7, d8 => D8, d9 => D9, d10 => D10,
-        d11 => D11, d12 => D12
-    }
-);
+mod y16 {
+    automod::dir!(pub "src/y16");
+}
+mod y17 {
+    automod::dir!(pub "src/y17");
+}
+mod y18 {
+    automod::dir!(pub "src/y18");
+}
+mod y19 {
+    automod::dir!(pub "src/y19");
+}
+mod y20 {
+    automod::dir!(pub "src/y20");
+}
+mod y21 {
+    automod::dir!(pub "src/y21");
+}
+mod y22 {
+    automod::dir!(pub "src/y22");
+}
+mod y23 {
+    automod::dir!(pub "src/y23");
+}
+mod y24 {
+    automod::dir!(pub "src/y24");
+}
+mod y25 {
+    automod::dir!(pub "src/y25");
+}
+mod y26 {
+    automod::dir!(pub "src/y26");
+}
 
 use crate::util::Day;
 use clap::Parser;
 use colored::Colorize;
 use regex::Regex;
 use serde::Serialize;
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::io::Write;
+use std::sync::mpsc::{self, RecvTimeoutError};
+use std::sync::Arc;
 use std::time::{Duration, Instant};
+
+/// A part that takes longer than this is abandoned and counts as unsolved.
+const TIMEOUT: Duration = Duration::from_secs(60);
+
+/// Stack size of the solver threads; same as the usual main thread default.
+const STACK_SIZE: usize = 8 * 1024 * 1024;
 
 #[derive(Serialize)]
 struct TimingResult {
@@ -142,10 +83,102 @@ struct Args {
     day: usize,
 }
 
+const TABLE_START: &str = "<!-- TABLE:START -->";
+const TABLE_END: &str = "<!-- TABLE:END -->";
+
+/// Returns the README with the cells of the days in `results` updated; other cells are kept.
+fn render_readme(readme: &str, results: &[TimingResult]) -> String {
+    let start = readme.find(TABLE_START).expect("No table start in README") + TABLE_START.len();
+    let end = readme.find(TABLE_END).expect("No table end in README");
+
+    // year -> its 25 cells, as they currently are in the README
+    let mut rows: BTreeMap<usize, Vec<String>> = BTreeMap::new();
+    for line in readme[start..end].lines().filter(|l| l.starts_with("| 20")) {
+        let mut cells = line.trim_matches('|').split('|').map(|c| c.trim().to_string());
+        let year = cells.next().unwrap()[2..].parse().unwrap();
+        rows.insert(year, cells.collect());
+    }
+
+    for result in results {
+        // 25 days through 2024, 12 from 2025 onward
+        let day_count = if result.year >= 25 { 12 } else { 25 };
+        let cells = rows.entry(result.year).or_insert_with(|| {
+            (1..=25)
+                .map(|day| if day <= day_count { "⬛" } else { "" }.to_string())
+                .collect()
+        });
+
+        // colored by the slowest part; part 3s are for fun
+        let slowest_ms = result
+            .times
+            .iter()
+            .filter(|(part, _)| *part != "3")
+            .map(|(_, &(_, seconds))| seconds * 1000.0)
+            .reduce(f64::max);
+
+        cells[result.day - 1] = match slowest_ms {
+            None => "⬛",
+            Some(ms) if ms < 10.0 => "🟩",
+            Some(ms) if ms < 100.0 => "🟧",
+            Some(_) => "🟥",
+        }
+        .to_string();
+    }
+
+    // days that don't exist in a year (12 per year from 2025 onward) have empty cells
+    let total = rows.values().flatten().filter(|cell| !cell.is_empty()).count();
+    let solved = rows
+        .values()
+        .flatten()
+        .filter(|cell| ["🟩", "🟧", "🟥"].contains(&cell.as_str()))
+        .count();
+
+    let mut table = format!(
+        "🟩 `< 10 ms` &nbsp; 🟧 `< 100 ms` &nbsp; 🟥 `>= 100 ms` &nbsp; ⬛ unsolved &nbsp; | &nbsp; **{}/{}** days solved\n\n",
+        solved, total
+    );
+    table += &format!(
+        "| Year | {} |\n",
+        (1..=25).map(|day| format!("{:02}", day)).collect::<Vec<_>>().join(" | ")
+    );
+    table += &format!("|------|{}|\n", ["----"; 25].join("|"));
+    for (year, cells) in &rows {
+        let cells: Vec<&str> = cells
+            .iter()
+            .map(|cell| if cell.is_empty() { " " } else { cell })
+            .collect();
+        table += &format!("| 20{} | {} |\n", year, cells.join(" | "));
+    }
+
+    format!("{}\n\n{}\n{}", &readme[..start], table, &readme[end..])
+}
+
+/// All registered days as (solver, "y<N>", "d<M>"), ordered by year and day.
+fn days() -> Vec<(Box<dyn Day>, &'static str, &'static str)> {
+    let mut days: Vec<_> = inventory::iter::<util::DayEntry>
+        .into_iter()
+        .map(|entry| {
+            let mut parts = entry.module.rsplit("::");
+            let day_name = parts.next().unwrap();
+            let year_name = parts.next().unwrap();
+            ((entry.make)(), year_name, day_name)
+        })
+        .collect();
+
+    days.sort_by_key(|&(_, year_name, day_name)| {
+        (
+            year_name[1..].parse::<usize>().unwrap(),
+            day_name[1..].parse::<usize>().unwrap(),
+        )
+    });
+
+    days
+}
+
 fn main() {
     let args = Args::parse();
 
-    let days: Vec<(Box<dyn Day>, &str, &str)> = days_vector!();
+    let days: Vec<(Box<dyn Day>, &str, &str)> = days();
 
     let mut timing_results = Vec::new();
 
@@ -192,23 +225,47 @@ fn main() {
         };
 
         // TODO: can this be done nicer, i.e. by iterating over the functions?
+        let day_object: Arc<dyn Day> = Arc::from(day_object);
+        let mut timed_out = Vec::new();
+
         for part in 1..=3 {
-            let start = Instant::now();
-
-            let result = if part == 1 {
-                day_object.solve_part1(&input)
-            } else if part == 2 {
-                // day 25 part 2 is always special, since it only requires you to do the previous 49 challenges
-                if day == 25 {
-                    day_object.solve_part2(&*(total_valid_stars - last_stars).to_string())
-                } else {
-                    day_object.solve_part2(&input)
-                }
+            // day 25 part 2 is always special, since it only requires you to do the previous 49 challenges
+            let input = if part == 2 && day == 25 {
+                (total_valid_stars - last_stars).to_string()
             } else {
-                day_object.solve_part3(&input)
+                input.clone()
             };
+            let day_object = day_object.clone();
 
-            let duration = start.elapsed();
+            // solve in a separate thread, so that it can be abandoned when it takes too long
+            let (sender, receiver) = mpsc::channel();
+            std::thread::Builder::new()
+                .stack_size(STACK_SIZE)
+                .spawn(move || {
+                    let start = Instant::now();
+
+                    let result = if part == 1 {
+                        day_object.solve_part1(&input)
+                    } else if part == 2 {
+                        day_object.solve_part2(&input)
+                    } else {
+                        day_object.solve_part3(&input)
+                    };
+
+                    let _ = sender.send((result, start.elapsed()));
+                })
+                .expect("Failed to spawn solver thread");
+
+            let (result, duration) = match receiver.recv_timeout(TIMEOUT) {
+                Ok(solved) => solved,
+                Err(RecvTimeoutError::Timeout) => {
+                    timed_out.push(part);
+                    continue;
+                }
+                Err(RecvTimeoutError::Disconnected) => {
+                    panic!("20{} day {} part {} panicked", year, day, part)
+                }
+            };
 
             match result {
                 Some(value) => {
@@ -291,6 +348,14 @@ fn main() {
             }
         }
 
+        for part in timed_out {
+            println!(
+                "Part {}: {}",
+                part.to_string().bold(),
+                format!("timed out (> {:?})", TIMEOUT).red(),
+            );
+        }
+
         println!();
 
         timing_results.push(results);
@@ -336,6 +401,13 @@ fn main() {
     let mut file = std::fs::File::create(json_file).expect("Failed to create JSON file");
     file.write_all(json_data.as_bytes())
         .expect("Failed to write JSON data to file");
+
+    // debug timings are not representative, so only release runs update the README
+    if !cfg!(debug_assertions) {
+        let readme = std::fs::read_to_string("README.md").expect("Failed to read README");
+        std::fs::write("README.md", render_readme(&readme, &timing_results))
+            .expect("Failed to write README");
+    }
 }
 
 #[cfg(test)]
@@ -372,9 +444,59 @@ mod tests {
         samples
     }
 
+    fn timing(year: usize, day: usize, seconds: &[f64]) -> TimingResult {
+        TimingResult {
+            day,
+            year,
+            times: seconds
+                .iter()
+                .enumerate()
+                .map(|(i, &s)| ((i + 1).to_string(), (String::new(), s)))
+                .collect(),
+        }
+    }
+
+    #[test]
+    fn render_readme_without_results_is_unchanged() {
+        let readme = include_str!("../README.md");
+
+        assert_eq!(render_readme(readme, &[]), readme);
+    }
+
+    #[test]
+    fn render_readme_updates_only_run_days() {
+        let row = |year: usize, first: &str| {
+            format!("| 20{} | {} |{}\n", year, first, " ⬛ |".repeat(24))
+        };
+        let readme = |solved: usize, total: usize, rows: &str| {
+            format!(
+                "intro\n\n{}\n\n🟩 `< 10 ms` &nbsp; 🟧 `< 100 ms` &nbsp; 🟥 `>= 100 ms` &nbsp; ⬛ unsolved &nbsp; | &nbsp; **{}/{}** days solved\n\n| Year | {} |\n|------|{}|\n{}\n{}\noutro\n",
+                TABLE_START,
+                solved,
+                total,
+                (1..=25).map(|d| format!("{:02}", d)).collect::<Vec<_>>().join(" | "),
+                ["----"; 25].join("|"),
+                rows,
+                TABLE_END,
+            )
+        };
+
+        let before = readme(1, 50, &(row(15, "🟩") + &row(16, "⬛")));
+
+        // slowest part decides the color; a day with no solved part is unsolved
+        let results = [timing(16, 1, &[0.001, 0.5]), timing(15, 1, &[])];
+        let after = readme(1, 50, &(row(15, "⬛") + &row(16, "🟥")));
+        assert_eq!(render_readme(&before, &results), after);
+
+        // a new year gets its own row, with only its 12 days
+        let new_year = format!("| 2026 | 🟧 |{}{}\n", " ⬛ |".repeat(11), "   |".repeat(13));
+        let after = readme(2, 62, &(row(15, "🟩") + &row(16, "⬛") + &new_year));
+        assert_eq!(render_readme(&before, &[timing(26, 1, &[0.05])]), after);
+    }
+
     #[test]
     fn test_all_days() {
-        let days: Vec<(Box<dyn Day>, &str, &str)> = days_vector!();
+        let days: Vec<(Box<dyn Day>, &str, &str)> = days();
 
         for (day_object, year_name, day_name) in days {
             let year = year_name[1..].parse::<usize>().unwrap();

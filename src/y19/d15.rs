@@ -6,6 +6,7 @@ use crate::y19_intcode::{Intcode, Step};
 use rustc_hash::FxHashMap;
 
 pub struct D15;
+crate::register!(D15);
 
 // directions[d] for d in 1..=4
 const DIRECTIONS: [(i64, i64); 5] = [(0, 0), (0, 1), (0, -1), (-1, 0), (1, 0)];

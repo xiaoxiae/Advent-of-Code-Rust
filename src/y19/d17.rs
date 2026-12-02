@@ -7,6 +7,7 @@ use rustc_hash::FxHashMap;
 use rustc_hash::FxHashSet;
 
 pub struct D17;
+crate::register!(D17);
 
 /// Build the area map by running the program and collecting its ASCII output.
 /// Mirrors the Python loop that parses outputs into a `(x, y) -> char` grid.

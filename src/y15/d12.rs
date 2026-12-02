@@ -3,6 +3,7 @@ use regex::Regex;
 use serde_json::Value;
 
 pub struct D12;
+crate::register!(D12);
 
 fn count_non_red_numbers(value: &Value) -> isize {
     match value {

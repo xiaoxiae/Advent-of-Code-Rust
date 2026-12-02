@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D18;
+crate::register!(D18);
 
 fn tokenize(line: &str) -> Vec<String> {
     line.replace(')', " ) ")

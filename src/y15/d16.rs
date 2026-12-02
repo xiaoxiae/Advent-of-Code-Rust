@@ -2,6 +2,7 @@ use crate::util::Day;
 use std::collections::HashMap;
 
 pub struct D16;
+crate::register!(D16);
 
 fn parse(input: &str) -> Vec<HashMap<String, usize>> {
     input

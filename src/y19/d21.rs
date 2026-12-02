@@ -9,6 +9,7 @@ use crate::util::Day;
 use crate::y19_intcode::{Intcode, Step};
 
 pub struct D21;
+crate::register!(D21);
 
 /// Feed the springscript program, then read outputs until the VM emits a value
 /// >= 256 (the hull damage). Mirrors the Python `while val < 256` loop.

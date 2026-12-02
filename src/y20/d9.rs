@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D9;
+crate::register!(D9);
 
 const PREAMBLE: usize = 25;
 

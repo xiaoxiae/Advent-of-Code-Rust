@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashMap;
 
 pub struct D3;
+crate::register!(D3);
 
 /// Pads the input the same way the Python does: surrounds every line with "."
 /// and adds a row of "." above and below.

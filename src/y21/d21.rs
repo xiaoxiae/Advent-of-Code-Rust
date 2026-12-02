@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D21;
+crate::register!(D21);
 
 fn parse_positions(input: &str) -> Vec<i64> {
     input

@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D3;
+crate::register!(D3);
 
 /// Return a list of (x, y) points representing the path of the wire.
 fn trace_wire(instructions: &str) -> Vec<(i64, i64)> {

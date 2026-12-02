@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D7;
+crate::register!(D7);
 
 fn occurrences(hand: &[char]) -> Vec<usize> {
     let mut sorted: Vec<char> = hand.to_vec();

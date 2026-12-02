@@ -1,6 +1,7 @@
 use crate::util::Day;
 
 pub struct D19;
+crate::register!(D19);
 
 #[derive(Debug)]
 enum Instruction {

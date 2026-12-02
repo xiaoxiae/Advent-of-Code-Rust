@@ -2,6 +2,7 @@ use crate::util::Day;
 use regex::Regex;
 
 pub struct D9;
+crate::register!(D9);
 
 fn get_decompressed_length(input: &str, pattern_regex: &Regex, recursive: bool) -> usize {
     let mut i = 0;

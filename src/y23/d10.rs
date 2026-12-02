@@ -6,6 +6,7 @@ use rustc_hash::{FxHashMap, FxHashSet};
 use std::collections::VecDeque;
 
 pub struct D10;
+crate::register!(D10);
 
 fn connection_types(c: char) -> &'static [(i32, i32)] {
     match c {

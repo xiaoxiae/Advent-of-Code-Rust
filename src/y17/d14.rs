@@ -1,8 +1,9 @@
 use crate::util::Day;
-use crate::y17::D10;
+use crate::y17::d10::D10;
 use std::collections::VecDeque;
 
 pub struct D14;
+crate::register!(D14);
 
 static SIZE: usize = 128;
 

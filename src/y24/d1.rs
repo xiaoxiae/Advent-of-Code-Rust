@@ -3,6 +3,7 @@ use itertools::Itertools;
 use std::collections::HashMap;
 
 pub struct D1;
+crate::register!(D1);
 
 fn parse_input(input: &str) -> (Vec<usize>, Vec<usize>) {
     input

@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashMap;
 
 pub struct D19;
+crate::register!(D19);
 
 fn parse_workflows(workflows_str: &str) -> FxHashMap<String, Vec<String>> {
     let mut workflows: FxHashMap<String, Vec<String>> = FxHashMap::default();

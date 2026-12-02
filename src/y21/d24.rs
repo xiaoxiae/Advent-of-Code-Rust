@@ -11,6 +11,7 @@ use crate::util::Day;
 use rustc_hash::FxHashMap;
 
 pub struct D24;
+crate::register!(D24);
 
 /// Parse the 14 (a, b, c) coefficient triples out of the ALU program.
 ///

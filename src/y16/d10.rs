@@ -3,6 +3,7 @@ use regex::Regex;
 use std::collections::HashMap;
 
 pub struct D10;
+crate::register!(D10);
 
 type Destination = (String, usize);
 

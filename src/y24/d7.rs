@@ -2,6 +2,7 @@ use crate::util::Day;
 use rayon::prelude::*;
 
 pub struct D7;
+crate::register!(D7);
 
 /// NOTE: we can take a different approach and go from the other side
 ///  in that case, we can immediately filter out concat (result has to end in that),

@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashSet;
 
 pub struct D18;
+crate::register!(D18);
 
 const DELTAS: [(i64, i64, i64); 6] = [
     (1, 0, 0),

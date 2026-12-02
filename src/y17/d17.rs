@@ -1,6 +1,7 @@
 use crate::util::Day;
 
 pub struct D17;
+crate::register!(D17);
 
 impl Day for D17 {
     fn solve_part1(&self, input: &str) -> Option<String> {

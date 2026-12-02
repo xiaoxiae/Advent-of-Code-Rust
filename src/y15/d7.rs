@@ -3,6 +3,7 @@ use regex::Regex;
 use std::collections::HashMap;
 
 pub struct D7;
+crate::register!(D7);
 
 #[derive(Debug)]
 enum Command {

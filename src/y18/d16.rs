@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D16;
+crate::register!(D16);
 
 /// The 16 opcodes as functions taking registers `reg` and instruction `inst`.
 /// Mirrors the lambda list in the original Python.

@@ -3,6 +3,7 @@ use rustc_hash::FxHashMap as HashMap;
 use crate::util::Day;
 
 pub struct D11;
+crate::register!(D11);
 
 fn parse(input: &str) -> (HashMap<usize, Vec<usize>>, HashMap<String, usize>) {
     let mut ids: HashMap<String, usize> = HashMap::default();

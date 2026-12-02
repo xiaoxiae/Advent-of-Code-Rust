@@ -2,6 +2,7 @@ use std::collections::HashMap;
 use crate::util::Day;
 
 pub struct D11;
+crate::register!(D11);
 
 impl Day for D11 {
     fn solve_part1(&self, input: &str) -> Option<String> {

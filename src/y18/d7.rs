@@ -3,6 +3,7 @@ use std::collections::{BinaryHeap, HashMap};
 use std::cmp::Reverse;
 
 pub struct D7;
+crate::register!(D7);
 
 impl Day for D7 {
     fn solve_part1(&self, input: &str) -> Option<String> {

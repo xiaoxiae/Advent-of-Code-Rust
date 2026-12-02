@@ -2,6 +2,7 @@ use crate::util::Day;
 use regex::Regex;
 
 pub struct D14;
+crate::register!(D14);
 
 static FLIGHT_TIME: usize = 2503;
 

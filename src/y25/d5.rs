@@ -1,6 +1,7 @@
 use crate::util::Day;
 
 pub struct D5;
+crate::register!(D5);
 
 fn parse(input: &str) -> (Vec<(usize, usize)>, Vec<usize>) {
     let (ranges_str, ingredients_str) = input.split_once("\n\n").unwrap();

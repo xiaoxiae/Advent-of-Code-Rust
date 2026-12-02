@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashSet;
 
 pub struct D24;
+crate::register!(D24);
 
 const DIRECTIONS: [(i32, i32); 6] = [
     (2, 0),   // e

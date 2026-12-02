@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashSet;
 
 pub struct D4;
+crate::register!(D4);
 
 fn matches(line: &str) -> usize {
     // line.split(maxsplit=2)[-1] => everything after "Card   N:"

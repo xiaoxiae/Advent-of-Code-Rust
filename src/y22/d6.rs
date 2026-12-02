@@ -2,6 +2,7 @@ use crate::util::Day;
 use rustc_hash::FxHashSet as HashSet;
 
 pub struct D6;
+crate::register!(D6);
 
 fn solve(packet: &str, width: usize) -> Option<String> {
     for i in 0..=(packet.len() - width) {

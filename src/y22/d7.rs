@@ -2,6 +2,7 @@ use crate::util::Day;
 use std::collections::HashMap;
 
 pub struct D7;
+crate::register!(D7);
 
 type FileSystem = HashMap<String, Node>;
 

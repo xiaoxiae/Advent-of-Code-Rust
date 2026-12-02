@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D25;
+crate::register!(D25);
 
 const CHARS: &[u8] = b"=-012";
 

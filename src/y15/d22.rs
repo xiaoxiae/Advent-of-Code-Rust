@@ -3,6 +3,7 @@ use std::cmp::PartialEq;
 use std::mem;
 
 pub struct D22;
+crate::register!(D22);
 
 #[derive(Clone, Debug)]
 struct Unit {

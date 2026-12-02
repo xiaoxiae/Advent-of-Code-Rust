@@ -3,6 +3,7 @@ use crate::y17::d22::NodeState::{Clean, Flagged, Infected, Weakened};
 use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 
 pub struct D22;
+crate::register!(D22);
 
 const DIRECTIONS: [(isize, isize); 4] = [(0, -1), (1, 0), (0, 1), (-1, 0)];
 

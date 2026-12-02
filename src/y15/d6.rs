@@ -3,6 +3,7 @@ use rayon::iter::{IntoParallelRefMutIterator, ParallelIterator};
 use regex::Regex;
 
 pub struct D6;
+crate::register!(D6);
 
 static WIDTH: usize = 1_000;
 

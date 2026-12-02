@@ -1,6 +1,7 @@
 use crate::util::Day;
 
 pub struct D10;
+crate::register!(D10);
 
 pub enum Instruction {
     Noop,

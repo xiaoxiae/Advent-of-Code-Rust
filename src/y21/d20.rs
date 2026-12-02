@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::{FxHashMap, FxHashSet};
 
 pub struct D20;
+crate::register!(D20);
 
 type Coordinate = (i64, i64);
 type Image = FxHashMap<Coordinate, u8>;

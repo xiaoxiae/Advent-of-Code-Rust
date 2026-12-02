@@ -3,6 +3,7 @@ use itertools::Itertools;
 use std::collections::{HashMap, VecDeque};
 
 pub struct D24;
+crate::register!(D24);
 
 #[derive(Debug, Hash, Eq, PartialEq, Copy, Clone)]
 struct Position {

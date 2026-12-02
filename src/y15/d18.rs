@@ -1,6 +1,7 @@
 use crate::util::Day;
 
 pub struct D18;
+crate::register!(D18);
 
 static STEPS: usize = 100;
 

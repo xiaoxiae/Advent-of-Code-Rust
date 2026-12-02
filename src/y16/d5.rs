@@ -2,6 +2,7 @@ use crate::util::Day;
 use rayon::prelude::*;
 
 pub struct D5;
+crate::register!(D5);
 
 static CONST_SIZE: usize = 3_usize.pow(13);
 

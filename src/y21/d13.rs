@@ -6,6 +6,7 @@ use rustc_hash::FxHashSet;
 use crate::util::Day;
 
 pub struct D13;
+crate::register!(D13);
 
 fn parse(input: &str) -> (Vec<[i64; 2]>, Vec<(char, i64)>) {
     let (dots_str, folds_str) = input.split_once("\n\n").unwrap();

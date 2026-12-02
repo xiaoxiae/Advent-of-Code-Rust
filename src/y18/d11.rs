@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D11;
+crate::register!(D11);
 
 /// Hundreds digit of the power computation, minus 5.
 ///

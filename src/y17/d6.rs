@@ -2,6 +2,7 @@ use crate::util::Day;
 use std::collections::HashSet;
 
 pub struct D6;
+crate::register!(D6);
 
 fn redistribute(blocks: &mut Vec<u32>) {
     let max_idx = blocks.iter().enumerate().min_by_key(|&(i, &v)| (!v, i)).unwrap().0;

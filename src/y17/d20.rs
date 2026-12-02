@@ -2,6 +2,7 @@ use crate::util::Day;
 use regex::Regex;
 
 pub struct D20;
+crate::register!(D20);
 
 struct Particle {
     position: [i64; 3],

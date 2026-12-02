@@ -6,6 +6,7 @@ use itertools::Itertools;
 use rustc_hash::FxHashSet;
 
 pub struct D11;
+crate::register!(D11);
 
 fn solve(input: &str, expansions: i64) -> i64 {
     let rows: Vec<&str> = input.lines().collect();

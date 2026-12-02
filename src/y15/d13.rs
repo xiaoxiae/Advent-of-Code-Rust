@@ -4,6 +4,7 @@ use regex::Regex;
 use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 
 pub struct D13;
+crate::register!(D13);
 
 fn parse(input: &str) -> (HashSet<char>, HashMap<(char, char), isize>) {
     let re = Regex::new( r"(?P<name1>\w+) would (?P<action>gain|lose) (?P<value>\d+) happiness units by sitting next to (?P<name2>\w+)\." ).unwrap();

@@ -307,3 +307,4 @@ fn get_portal_2(area: &[Vec<Cell>], x: i32, y: i32) -> Option<(String, (i32, i32
 }
 
 pub struct D20;
+crate::register!(D20);

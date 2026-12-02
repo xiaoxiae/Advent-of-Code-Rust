@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashSet;
 
 pub struct D21;
+crate::register!(D21);
 
 fn parse(input: &str) -> (Vec<(Vec<String>, Vec<String>)>, FxHashSet<String>, FxHashSet<String>) {
     let mut pairings: Vec<(Vec<String>, Vec<String>)> = Vec::new();

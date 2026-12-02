@@ -5,6 +5,7 @@ use crate::util::Day;
 use crate::y19_intcode::Intcode;
 
 pub struct D2;
+crate::register!(D2);
 
 impl D2 {
     fn run(prog: &[i64], noun: i64, verb: i64) -> i64 {

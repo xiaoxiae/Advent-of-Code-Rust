@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashSet;
 
 pub struct D13;
+crate::register!(D13);
 
 /// Check whether there is a reflection between `row` and `row + 1`.
 fn _reflective(array: &[Vec<u8>], row: usize) -> bool {

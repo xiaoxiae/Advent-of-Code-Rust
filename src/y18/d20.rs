@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashMap;
 
 pub struct D20;
+crate::register!(D20);
 
 fn direction_to_step(c: char) -> (i64, i64) {
     match c {

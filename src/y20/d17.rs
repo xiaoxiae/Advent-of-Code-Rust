@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashSet;
 
 pub struct D17;
+crate::register!(D17);
 
 fn neighbours_3d(state: &FxHashSet<(i64, i64, i64)>, cell: (i64, i64, i64)) -> usize {
     let (x, y, z) = cell;

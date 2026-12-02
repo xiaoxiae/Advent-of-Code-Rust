@@ -1,6 +1,7 @@
 use crate::util::Day;
 
 pub struct D5;
+crate::register!(D5);
 
 impl D5 {
     fn react(polymer: &str) -> String {

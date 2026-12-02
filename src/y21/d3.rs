@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D3;
+crate::register!(D3);
 
 fn count_at(lines: &[&[u8]], i: usize) -> (usize, usize) {
     let mut ones = 0;

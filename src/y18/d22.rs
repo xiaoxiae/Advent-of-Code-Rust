@@ -8,6 +8,7 @@ use Equipment::*;
 use Terrain::*;
 
 pub struct D22;
+crate::register!(D22);
 
 #[derive(Clone)]
 enum Terrain {

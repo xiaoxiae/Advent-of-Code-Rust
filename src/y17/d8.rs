@@ -2,6 +2,7 @@ use crate::util::Day;
 use std::collections::HashMap;
 
 pub struct D8;
+crate::register!(D8);
 
 type ConditionFn = Box<dyn Fn(i32, i32) -> bool>;
 

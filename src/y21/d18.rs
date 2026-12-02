@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D18;
+crate::register!(D18);
 
 #[derive(Clone, Copy, PartialEq)]
 enum Token {

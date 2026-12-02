@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashMap;
 
 pub struct D14;
+crate::register!(D14);
 
 struct Resource {
     quantity: i64,

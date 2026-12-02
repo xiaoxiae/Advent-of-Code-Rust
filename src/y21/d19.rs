@@ -5,6 +5,7 @@ use crate::util::Day;
 use rustc_hash::FxHashSet;
 
 pub struct D19;
+crate::register!(D19);
 
 type Coordinate = (i64, i64, i64);
 type Scanner = Vec<Coordinate>;

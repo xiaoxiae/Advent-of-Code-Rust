@@ -2,6 +2,7 @@ use crate::util::Day;
 use regex::Regex;
 
 pub struct D15;
+crate::register!(D15);
 
 fn parse(input: &str) -> Vec<(i64, i64)> {
     let mut disks: Vec<(i64, i64)> = vec![];

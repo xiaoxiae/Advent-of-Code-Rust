@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D10;
+crate::register!(D10);
 
 fn matching(p: char) -> Option<char> {
     match p {

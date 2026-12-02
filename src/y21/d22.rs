@@ -13,6 +13,7 @@
 use crate::util::Day;
 
 pub struct D22;
+crate::register!(D22);
 
 type Range2 = (i64, i64);
 type Rectangle = (Range2, Range2, Range2);

@@ -155,6 +155,7 @@ fn solve(input: &str, pads: &Vec<&PadPaths>) -> usize {
 }
 
 pub struct D21;
+crate::register!(D21);
 
 impl Day for D21 {
     fn solve_part1(&self, input: &str) -> Option<String> {

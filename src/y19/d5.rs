@@ -5,6 +5,7 @@ use crate::util::Day;
 use crate::y19_intcode::Intcode;
 
 pub struct D5;
+crate::register!(D5);
 
 impl D5 {
     /// Run the diagnostic program with the given input value, returning the last

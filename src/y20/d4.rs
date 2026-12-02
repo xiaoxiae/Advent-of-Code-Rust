@@ -4,6 +4,7 @@
 use crate::util::Day;
 
 pub struct D4;
+crate::register!(D4);
 
 /// Replicates Python's get_input(): strip whole text, then splitlines.
 fn get_input(input: &str) -> Vec<&str> {

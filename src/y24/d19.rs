@@ -95,6 +95,7 @@ impl Trie {
 
 
 pub struct D19;
+crate::register!(D19);
 
 impl Day for D19 {
     fn solve_part1(&self, input: &str) -> Option<String> {
