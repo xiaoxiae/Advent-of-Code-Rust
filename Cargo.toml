@@ -18,3 +18,5 @@ clap = { version = "4.5.23", features = ["derive"] }
 rangemap = "1.5.1"
 inventory = "0.3"
 automod = "1"
+bimap = "0.6.3"
+glam = "0.34.3"
