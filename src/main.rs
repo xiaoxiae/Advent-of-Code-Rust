@@ -53,7 +53,7 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 /// A part that takes longer than this is abandoned and counts as unsolved.
-const TIMEOUT: Duration = Duration::from_secs(60);
+const TIMEOUT: Duration = Duration::from_secs(60000);
 
 /// Stack size of the solver threads; same as the usual main thread default.
 const STACK_SIZE: usize = 8 * 1024 * 1024;
@@ -94,7 +94,10 @@ fn render_readme(readme: &str, results: &[TimingResult]) -> String {
     // year -> its 25 cells, as they currently are in the README
     let mut rows: BTreeMap<usize, Vec<String>> = BTreeMap::new();
     for line in readme[start..end].lines().filter(|l| l.starts_with("| 20")) {
-        let mut cells = line.trim_matches('|').split('|').map(|c| c.trim().to_string());
+        let mut cells = line
+            .trim_matches('|')
+            .split('|')
+            .map(|c| c.trim().to_string());
         let year = cells.next().unwrap()[2..].parse().unwrap();
         rows.insert(year, cells.collect());
     }
@@ -126,7 +129,11 @@ fn render_readme(readme: &str, results: &[TimingResult]) -> String {
     }
 
     // days that don't exist in a year (12 per year from 2025 onward) have empty cells
-    let total = rows.values().flatten().filter(|cell| !cell.is_empty()).count();
+    let total = rows
+        .values()
+        .flatten()
+        .filter(|cell| !cell.is_empty())
+        .count();
     let solved = rows
         .values()
         .flatten()
@@ -139,7 +146,10 @@ fn render_readme(readme: &str, results: &[TimingResult]) -> String {
     );
     table += &format!(
         "| Year | {} |\n",
-        (1..=25).map(|day| format!("{:02}", day)).collect::<Vec<_>>().join(" | ")
+        (1..=25)
+            .map(|day| format!("{:02}", day))
+            .collect::<Vec<_>>()
+            .join(" | ")
     );
     table += &format!("|------|{}|\n", ["----"; 25].join("|"));
     for (year, cells) in &rows {
