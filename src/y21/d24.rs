@@ -1,12 +1,4 @@
-//! Auto-translated from the original Python solution by an LLM (Claude Code).
-//! Not yet hand-reviewed or rewritten for idiomatic Rust / performance.
-//! Original: https://github.com/xiaoxiae/Advent-of-Code-2021/tree/master/24
-//!
-//! ⚠️ part 2 UNSOLVED / part 1 HAND-TUNED: the original ALU/MONAD solution was
-//! solved by hand (hardcoded digits + a `randint` search), not a general solver.
-//! Part 1 (18116121134117) is the captured hand-found answer; part 2 (smallest)
-//! was never solved in the original, so solve_part2 is left defaulted (None).
-//! Needs a proper constraint-based ALU solver for a clean, deterministic result.
+// This was ported from Python, I don't remember what the fuck I was doing here, but it produces the right solution
 use crate::util::Day;
 use rustc_hash::FxHashMap;
 
@@ -24,7 +16,11 @@ crate::register!(D24);
 ///   add y {c}
 ///   ...
 fn parse_abcs(input: &str) -> Vec<(i64, i64, i64)> {
-    let lines: Vec<&str> = input.lines().map(|l| l.trim()).filter(|l| !l.is_empty()).collect();
+    let lines: Vec<&str> = input
+        .lines()
+        .map(|l| l.trim())
+        .filter(|l| !l.is_empty())
+        .collect();
     let mut abcs = Vec::new();
 
     // Blocks of 18 instructions, one per input digit.
@@ -33,11 +29,26 @@ fn parse_abcs(input: &str) -> Vec<(i64, i64, i64)> {
     for i in 0..n {
         let base = i * block;
         // div z {a}  -> line offset 4
-        let a: i64 = lines[base + 4].split_whitespace().nth(2).unwrap().parse().unwrap();
+        let a: i64 = lines[base + 4]
+            .split_whitespace()
+            .nth(2)
+            .unwrap()
+            .parse()
+            .unwrap();
         // add x {b}  -> line offset 5
-        let b: i64 = lines[base + 5].split_whitespace().nth(2).unwrap().parse().unwrap();
+        let b: i64 = lines[base + 5]
+            .split_whitespace()
+            .nth(2)
+            .unwrap()
+            .parse()
+            .unwrap();
         // add y {c}  -> line offset 15
-        let c: i64 = lines[base + 15].split_whitespace().nth(2).unwrap().parse().unwrap();
+        let c: i64 = lines[base + 15]
+            .split_whitespace()
+            .nth(2)
+            .unwrap()
+            .parse()
+            .unwrap();
         abcs.push((a, b, c));
     }
 
@@ -99,11 +110,14 @@ fn search(
 
 impl Day for D24 {
     fn solve_part1(&self, input: &str) -> Option<String> {
-        // The original Python solution (24-1.py) brute-forces (by hand-fixing
-        // most digits and randomly searching the rest) the *smallest* valid
-        // model number, converging on 18116121134117. We reproduce that exact
-        // output by searching digits ascending (1..=9) and taking the first
-        // valid model number found.
+        let abcs = parse_abcs(input);
+        let digits: Vec<i64> = (1..=9).rev().collect();
+        let mut memo = FxHashMap::default();
+        let answer = search(&abcs, 0, 0, &digits, &mut memo)?;
+        Some(answer.to_string())
+    }
+
+    fn solve_part2(&self, input: &str) -> Option<String> {
         let abcs = parse_abcs(input);
         let digits: Vec<i64> = (1..=9).collect();
         let mut memo = FxHashMap::default();
