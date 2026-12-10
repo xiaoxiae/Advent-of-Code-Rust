@@ -1,81 +1,93 @@
-//! Auto-translated from the original Python solution by an LLM (Claude Code).
-//! Not yet hand-reviewed or rewritten for idiomatic Rust / performance.
-//! Original: https://github.com/xiaoxiae/Advent-of-Code-2023/tree/master/21
-//!
-//! ⚠️ part 2 UNSOLVED: the original 21-2.py was incomplete (raised NameError);
-//! solve_part2 is left defaulted (None) pending a manual implementation (the
-//! quadratic-extrapolation infinite-garden solution). Part 1 (3724) is verified.
 use crate::util::Day;
-use std::collections::HashMap;
 use std::collections::VecDeque;
 
 pub struct D21;
 crate::register!(D21);
 
+fn parse(input: &str) -> (Vec<Vec<u8>>, (usize, usize)) {
+    let maze: Vec<Vec<u8>> = input.lines().map(|line| line.as_bytes().to_vec()).collect();
+    let y = maze.iter().position(|row| row.contains(&b'S')).unwrap();
+    let x = maze[y].iter().position(|&c| c == b'S').unwrap();
+    (maze, (x, y))
+}
+
+/// Number of plots reachable from a position within a single copy of the maze
+fn reach(maze: &Vec<Vec<u8>>, start: (usize, usize), steps: usize) -> usize {
+    let mut distance = vec![vec![usize::MAX; maze[0].len()]; maze.len()];
+    distance[start.1][start.0] = 0;
+    let mut queue = VecDeque::from([start]);
+    let mut total = 0;
+    while let Some((x, y)) = queue.pop_front() {
+        let d = distance[y][x];
+        if d % 2 == steps % 2 {
+            total += 1;
+        }
+        if d == steps {
+            continue;
+        }
+        for (nx, ny) in [
+            (x.wrapping_sub(1), y),
+            (x + 1, y),
+            (x, y.wrapping_sub(1)),
+            (x, y + 1),
+        ] {
+            if maze
+                .get(ny)
+                .and_then(|row| row.get(nx))
+                .is_some_and(|&c| c != b'#')
+                && distance[ny][nx] == usize::MAX
+            {
+                distance[ny][nx] = d + 1;
+                queue.push_back((nx, ny));
+            }
+        }
+    }
+    total
+}
+
 impl Day for D21 {
     fn solve_part1(&self, input: &str) -> Option<String> {
-        let maze: Vec<Vec<char>> = input.lines().map(|l| l.chars().collect()).collect();
-
-        let mut start: Option<(i64, i64)> = None;
-        for (y, row) in maze.iter().enumerate() {
-            for (x, &val) in row.iter().enumerate() {
-                if val == 'S' {
-                    start = Some((x as i64, y as i64));
-                }
-            }
-        }
-        let start = start.unwrap();
-
-        let height = maze.len() as i64;
-        let width = maze[0].len() as i64;
-
-        let mut explored: HashMap<(i64, i64), i64> = HashMap::new();
-        explored.insert(start, 0);
-        let mut queue: VecDeque<(i64, (i64, i64))> = VecDeque::new();
-        queue.push_back((0, start));
-
-        let total_steps: i64 = 64;
-
-        while let Some((steps, (x, y))) = queue.pop_front() {
-            if steps > total_steps {
-                continue;
-            }
-
-            for (dx, dy) in [(-1, 0), (0, -1), (1, 0), (0, 1)] {
-                let nx = x + dx;
-                let ny = y + dy;
-                let ns = steps + 1;
-
-                if !(0 <= nx && nx < width && 0 <= ny && ny < height) {
-                    continue;
-                }
-
-                if maze[ny as usize][nx as usize] == '#' {
-                    continue;
-                }
-
-                if !explored.contains_key(&(nx, ny)) {
-                    explored.insert((nx, ny), ns);
-                    queue.push_back((ns, (nx, ny)));
-                }
-            }
-        }
-
-        let mut total: i64 = 0;
-        for &v in explored.values() {
-            if (v % 2) == (total_steps % 2) {
-                total += 1;
-            }
-        }
-
-        Some(total.to_string())
+        let (maze, start) = parse(input);
+        Some(reach(&maze, start, 64).to_string())
     }
 
-    fn solve_part2(&self, _input: &str) -> Option<String> {
-        // The original Python solution for part 2 is incomplete: it references an
-        // undefined variable `total_steps` and crashes with a NameError before
-        // producing any answer. Faithfully preserving that behavior, there is no
-        // result to return.
-        None
+    fn solve_part2(&self, input: &str) -> Option<String> {
+        let (maze, start) = parse(input);
+        let steps = 26501365;
+        let size = maze.len();
+        let (mid, end) = (size / 2, size - 1);
+
+        // blocks from the starting one to the tips of the diamond
+        let n = (steps - mid) / size;
+
+        // full blocks: 4d of them at block distance d (1 for d = 0), flipping with d
+        let (mut same, mut flipped) = (0, 0);
+        for d in 0..n {
+            let blocks = if d == 0 { 1 } else { 4 * d };
+            if d % 2 == 0 {
+                same += blocks
+            } else {
+                flipped += blocks
+            }
+        }
+
+        let full = same * reach(&maze, start, 2 * size + steps % 2)
+            + flipped * reach(&maze, start, 2 * size + 1 - steps % 2);
+
+        // tips: entered from the middle of an edge
+        let tips: usize = [(mid, end), (mid, 0), (0, mid), (end, mid)]
+            .into_iter()
+            .map(|entry| reach(&maze, entry, end))
+            .sum();
+
+        // diagonals: entered from a corner, n small pieces and n - 1 large ones
+        let diagonals: usize = [(0, 0), (end, 0), (0, end), (end, end)]
+            .into_iter()
+            .map(|entry| {
+                n * reach(&maze, entry, mid - 1) + (n - 1) * reach(&maze, entry, end + mid)
+            })
+            .sum();
+
+        Some((full + tips + diagonals).to_string())
     }
 }
