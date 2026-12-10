@@ -1,163 +1,133 @@
-//! Auto-translated from the original Python solution by an LLM (Claude Code).
-//! Not yet hand-reviewed or rewritten for idiomatic Rust / performance.
-//! Original: https://github.com/xiaoxiae/Advent-of-Code-2021/tree/master/22
-//!
-//! ⚠️ part 1 DISCREPANCY: the original 22-1.py has a variable-shadowing bug
-//! (`is_within_bounds` tests the global `x` instead of its `v` arg, so the y/z
-//! bounds are checked against x). The buggy Python prints 612060; this port does
-//! the geometrically-correct check and yields 545118. Which value AoC accepted is
-//! unknown — verify manually.
-//! ⚠️ part 2 UNSOLVED (too slow): the original 22-2.py used an O(n³) approach that
-//! did not finish (>300 s), and a faithful port likewise does not finish. Left as
-//! None pending a coordinate-compression / interval-subtraction rewrite.
 use crate::util::Day;
 
 pub struct D22;
 crate::register!(D22);
 
-type Range2 = (i64, i64);
-type Rectangle = (Range2, Range2, Range2);
+type Cell = [(i64, i64); 3];
 
-fn parse(input: &str) -> Vec<(String, Rectangle)> {
-    let mut commands: Vec<(String, Rectangle)> = Vec::new();
-
-    for line in input.lines() {
-        let line = line.trim();
-        if line.is_empty() {
-            continue;
-        }
-
-        let mut parts = line.split_whitespace();
-        let status = parts.next().unwrap().to_string();
-        let coordinates = parts.next().unwrap();
-
-        // each of "x=-14..32", "y=-22..28", "z=-25..26" -> strip first 2 chars
-        let mut ranges: Vec<Range2> = Vec::new();
-        for part in coordinates.split(',') {
-            let stripped = &part[2..];
-            let mut it = stripped.split("..");
-            let a: i64 = it.next().unwrap().parse().unwrap();
-            let b: i64 = it.next().unwrap().parse().unwrap();
-            ranges.push((a, b));
-        }
-
-        commands.push((status, (ranges[0], ranges[1], ranges[2])));
-    }
-
-    commands
+fn parse(input: &str) -> Vec<(bool, Cell)> {
+    input
+        .trim()
+        .lines()
+        .map(|line| {
+            let (status, ranges) = line.split_once(' ').unwrap();
+            let ranges: Vec<(i64, i64)> = ranges
+                .split(',')
+                .map(|range| {
+                    let (a, b) = range[2..].split_once("..").unwrap();
+                    (a.parse().unwrap(), b.parse::<i64>().unwrap() + 1)
+                })
+                .collect();
+            (status == "on", [ranges[0], ranges[1], ranges[2]])
+        })
+        .collect()
 }
 
-fn is_within_bounds(v: i64, v_min: i64, v_max: i64) -> bool {
-    v_min <= v && v <= v_max
+enum Node {
+    Leaf(bool),
+    Split([i64; 3], Box<[Node; 8]>),
 }
 
-fn is_on(point: (i64, i64, i64), rectangles: &[(String, Rectangle)]) -> bool {
-    let (x, y, z) = point;
-    let mut last_status: Option<&str> = None;
-
-    for (status, (xr, yr, zr)) in rectangles {
-        if is_within_bounds(x, xr.0, xr.1)
-            && is_within_bounds(y, yr.0, yr.1)
-            && is_within_bounds(z, zr.0, zr.1)
-        {
-            last_status = Some(status.as_str());
-        }
-    }
-
-    last_status == Some("on")
+fn split(cell: Cell, at: [i64; 3]) -> [Cell; 8] {
+    std::array::from_fn(|c| {
+        std::array::from_fn(|i| {
+            let (lo, hi) = cell[i];
+            if c >> i & 1 == 0 {
+                (lo, at[i])
+            } else {
+                (at[i], hi)
+            }
+        })
+    })
 }
 
-fn get_sorted_coordinates(rectangles: &[Rectangle]) -> (Vec<i64>, Vec<i64>, Vec<i64>) {
-    let mut xs: Vec<i64> = Vec::new();
-    let mut ys: Vec<i64> = Vec::new();
-    let mut zs: Vec<i64> = Vec::new();
-
-    for ((x1, x2), (y1, y2), (z1, z2)) in rectangles {
-        xs.push(*x1);
-        xs.push(*x2);
-        ys.push(*y1);
-        ys.push(*y2);
-        zs.push(*z1);
-        zs.push(*z2);
-    }
-
-    xs.sort();
-    ys.sort();
-    zs.sort();
-
-    (xs, ys, zs)
-}
-
-fn get_segments(coordinates: &[i64]) -> Vec<(i64, i64)> {
-    let mut segments: Vec<(i64, i64)> = Vec::new();
-
-    // mirror the Python which references x2 after the loop
-    let mut x2 = coordinates[coordinates.len() - 1];
-
-    for i in 0..coordinates.len() - 1 {
-        let x1 = coordinates[i];
-        x2 = coordinates[i + 1];
-        if x1 == x2 {
-            continue;
+impl Node {
+    fn set(&mut self, cell: Cell, query: Cell, on: bool) {
+        if (0..3).any(|i| query[i].1 <= cell[i].0 || cell[i].1 <= query[i].0) {
+            return;
         }
 
-        segments.push((x1, x1));
-
-        // if there are some things between, return them
-        if x1 != x2 + 1 {
-            segments.push((x1 + 1, x2 - 1));
+        // empty octants may as well be on, so that the parent can merge
+        let empty = cell.iter().any(|(lo, hi)| lo == hi);
+        if empty || (0..3).all(|i| query[i].0 <= cell[i].0 && cell[i].1 <= query[i].1) {
+            *self = Node::Leaf(on);
+            return;
         }
-    }
 
-    segments.push((x2, x2));
+        if let Node::Leaf(value) = *self {
+            if value == on {
+                return;
+            }
 
-    segments
-}
+            // split on the query's faces that are inside the cell
+            let at = std::array::from_fn(|i| {
+                let (lo, hi) = cell[i];
+                [query[i].0, query[i].1]
+                    .into_iter()
+                    .find(|&face| lo < face && face < hi)
+                    .unwrap_or(lo)
+            });
+            *self = Node::Split(at, Box::new(std::array::from_fn(|_| Node::Leaf(value))));
+        }
 
-fn count_lit_points(rectangles: &[Rectangle], commands: &[(String, Rectangle)]) -> i64 {
-    let (xs, ys, zs) = get_sorted_coordinates(rectangles);
+        if let Node::Split(at, children) = self {
+            for (child, cell) in children.iter_mut().zip(split(cell, *at)) {
+                child.set(cell, query, on);
+            }
 
-    let mut total: i64 = 0;
-
-    let xseg = get_segments(&xs);
-    let yseg = get_segments(&ys);
-    let zseg = get_segments(&zs);
-
-    for &(x1, x2) in &xseg {
-        for &(y1, y2) in &yseg {
-            for &(z1, z2) in &zseg {
-                if is_on((x1, y1, z1), commands) {
-                    total += (x2 - x1 + 1) * (y2 - y1 + 1) * (z2 - z1 + 1);
-                }
+            // merge if all children are on
+            if children
+                .iter()
+                .all(|child| matches!(child, Node::Leaf(value) if *value == on))
+            {
+                *self = Node::Leaf(on);
             }
         }
     }
 
-    total
+    /// The number of on cubes within the node's `cell`
+    fn count(&self, cell: Cell) -> i64 {
+        match self {
+            Node::Leaf(false) => 0,
+            Node::Leaf(true) => cell.iter().map(|(lo, hi)| hi - lo).product(),
+            Node::Split(at, children) => children
+                .iter()
+                .zip(split(cell, *at))
+                .map(|(child, cell)| child.count(cell))
+                .sum(),
+        }
+    }
+}
+
+/// The number of on cubes after all the steps
+fn count_on(steps: &Vec<(bool, Cell)>) -> i64 {
+    let everything = std::array::from_fn(|i| {
+        let lo = steps.iter().map(|(_, cell)| cell[i].0).min().unwrap();
+        let hi = steps.iter().map(|(_, cell)| cell[i].1).max().unwrap();
+        (lo, hi)
+    });
+
+    let mut root = Node::Leaf(false);
+    for (on, cell) in steps {
+        root.set(everything, *cell, *on);
+    }
+
+    root.count(everything)
 }
 
 impl Day for D22 {
     fn solve_part1(&self, input: &str) -> Option<String> {
-        let commands = parse(input);
+        // clip to the initialization region
+        let steps = parse(input)
+            .into_iter()
+            .map(|(on, cell)| (on, cell.map(|(a, b)| (a.max(-50), b.min(51)))))
+            .filter(|(_, cell)| cell.iter().all(|(a, b)| a < b))
+            .collect();
 
-        let mut total: i64 = 0;
-        for x in -50..=50 {
-            for y in -50..=50 {
-                for z in -50..=50 {
-                    if is_on((x, y, z), &commands) {
-                        total += 1;
-                    }
-                }
-            }
-        }
-
-        Some(total.to_string())
+        Some(count_on(&steps).to_string())
     }
 
-    fn solve_part2(&self, _input: &str) -> Option<String> {
-        // Too slow: the original Python (O(n³)) timed out (>300 s) and this faithful
-        // port does not finish either. Left unsolved pending a coordinate-
-        // compression / interval-subtraction rewrite. See the file header.
-        None
+    fn solve_part2(&self, input: &str) -> Option<String> {
+        Some(count_on(&parse(input)).to_string())
     }
 }
