@@ -111,13 +111,18 @@ fn render_readme(readme: &str, results: &[TimingResult]) -> String {
                 .collect()
         });
 
+        // a day is solved only with both parts, except the last, whose part 2 is the free star
+        let solved = result.times.contains_key("1")
+            && (result.day == day_count || result.times.contains_key("2"));
+
         // colored by the slowest part; part 3s are for fun
         let slowest_ms = result
             .times
             .iter()
             .filter(|(part, _)| *part != "3")
             .map(|(_, &(_, seconds))| seconds * 1000.0)
-            .reduce(f64::max);
+            .reduce(f64::max)
+            .filter(|_| solved);
 
         cells[result.day - 1] = match slowest_ms {
             None => "⬛",
@@ -498,10 +503,19 @@ mod tests {
         let after = readme(1, 50, &(row(15, "⬛") + &row(16, "🟥")));
         assert_eq!(render_readme(&before, &results), after);
 
+        // a day with only part 1 is unsolved
+        let after = readme(0, 50, &(row(15, "⬛") + &row(16, "⬛")));
+        assert_eq!(render_readme(&before, &[timing(15, 1, &[0.001])]), after);
+
+        // except the last day, whose part 2 is the free star
+        let last = format!("| 2015 | 🟩 |{} 🟩 |\n", " ⬛ |".repeat(23));
+        let after = readme(2, 50, &(last + &row(16, "⬛")));
+        assert_eq!(render_readme(&before, &[timing(15, 25, &[0.001])]), after);
+
         // a new year gets its own row, with only its 12 days
         let new_year = format!("| 2026 | 🟧 |{}{}\n", " ⬛ |".repeat(11), "   |".repeat(13));
         let after = readme(2, 62, &(row(15, "🟩") + &row(16, "⬛") + &new_year));
-        assert_eq!(render_readme(&before, &[timing(26, 1, &[0.05])]), after);
+        assert_eq!(render_readme(&before, &[timing(26, 1, &[0.05, 0.001])]), after);
     }
 
     #[test]
